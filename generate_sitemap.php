@@ -3,12 +3,30 @@ require_once 'db_connect.php';
 require_once __DIR__ . '/config/env.php';
 
 header('Content-Type: application/xml; charset=UTF-8');
-$baseUrl = rtrim(EnvLoader::get('PUBLIC_SITE_URL', EnvLoader::get('BASE_URL', 'https://ahmadlearninghub.com.pk')), '/');
-if ($baseUrl === '' || preg_match('/localhost|127\.0\.0\.1|\.local(?:$|\/)/i', $baseUrl)) {
-    $baseUrl = 'https://ahmadlearninghub.com.pk';
+$configuredBaseUrl = trim((string) EnvLoader::get('PUBLIC_SITE_URL', EnvLoader::get('BASE_URL', '')));
+$baseParts = $configuredBaseUrl !== '' ? parse_url($configuredBaseUrl) : false;
+$baseHost = is_array($baseParts) ? strtolower((string) ($baseParts['host'] ?? '')) : '';
+$baseUrl = 'https://ahmadlearninghub.com.pk';
+if (is_array($baseParts)
+    && strtolower((string) ($baseParts['scheme'] ?? '')) === 'https'
+    && $baseHost !== ''
+    && !preg_match('/(?:^|\.)(?:localhost|local)$/i', $baseHost)
+    && !array_key_exists('user', $baseParts)
+    && !array_key_exists('pass', $baseParts)
+    && !array_key_exists('query', $baseParts)
+    && !array_key_exists('fragment', $baseParts)) {
+    $baseUrl = rtrim($configuredBaseUrl, '/');
 }
 $today = date('Y-m-d');
 $urls = [];
+
+function failSitemap(string $context, string $error): never
+{
+    error_log('Sitemap generation failed (' . $context . '): ' . $error);
+    http_response_code(503);
+    header('Content-Type: text/plain; charset=UTF-8');
+    exit('Sitemap is temporarily unavailable.');
+}
 
 function toSlug(string $value): string
 {
@@ -44,7 +62,7 @@ function xmlEscape(string $value): string
     return htmlspecialchars($value, ENT_QUOTES | ENT_XML1, 'UTF-8');
 }
 
-function resolveLastmod(string $relativePath, string $today): string
+function resolveLastmod(string $relativePath): ?string
 {
     $routeSources = [
         '' => 'index.php',
@@ -78,7 +96,12 @@ function resolveLastmod(string $relativePath, string $today): string
     }
 
     $fullPath = __DIR__ . DIRECTORY_SEPARATOR . $sourcePath;
-    return is_file($fullPath) ? date('Y-m-d', (int) filemtime($fullPath)) : $today;
+    if (!is_file($fullPath)) {
+        return null;
+    }
+
+    $modifiedAt = filemtime($fullPath);
+    return $modifiedAt === false ? null : date('Y-m-d', $modifiedAt);
 }
 
 function addUrl(array &$urls, string $baseUrl, string $relativePath, string $changefreq, string $priority, string $today): void
@@ -96,7 +119,7 @@ function addUrl(array &$urls, string $baseUrl, string $relativePath, string $cha
 
     $urls[$loc] = [
         'loc' => $loc,
-        'lastmod' => resolveLastmod($relativePath, $today),
+        'lastmod' => resolveLastmod($relativePath),
         'changefreq' => $changefreq,
         'priority' => $priority,
     ];
@@ -132,8 +155,10 @@ $classNotesQuery = $conn->query("SELECT DISTINCT n.class, n.subject, n.chapter, 
     WHERE n.status = 'approved' AND n.class IS NOT NULL AND n.class <> ''
       AND n.subject IS NOT NULL AND n.subject <> ''
     ORDER BY n.class ASC, n.subject ASC, ch.chapter_no ASC, n.chapter ASC");
-if ($classNotesQuery) {
-    while ($classNoteRoute = $classNotesQuery->fetch_assoc()) {
+if (!$classNotesQuery) {
+    failSitemap('class notes', $conn->error);
+}
+while ($classNoteRoute = $classNotesQuery->fetch_assoc()) {
         $noteClass = trim((string) ($classNoteRoute['class'] ?? ''));
         $noteSubject = toSlug((string) ($classNoteRoute['subject'] ?? ''));
         $noteChapter = toSlug((string) ($classNoteRoute['chapter'] ?? ''));
@@ -147,7 +172,6 @@ if ($classNotesQuery) {
             $chapterPath = $noteChapterNumber > 0 ? 'chapter-' . $noteChapterNumber : $noteChapter;
             addUrl($urls, $baseUrl, $subjectPath . '/' . $chapterPath, 'weekly', '0.7', $today);
         }
-    }
 }
 addUrl($urls, $baseUrl, '/textbooks', 'monthly', '0.7', $today);
 addUrl($urls, $baseUrl, '/topic-wise-mcqs-test', 'weekly', '0.8', $today);
@@ -161,10 +185,11 @@ addUrl($urls, $baseUrl, '/class-9-10-11-12-test-series-for-board-exams', 'weekly
 
 $classRows = [];
 $classQuery = $conn->query('SELECT class_id, class_name FROM class ORDER BY class_id ASC');
-if ($classQuery) {
-    while ($classRow = $classQuery->fetch_assoc()) {
-        $classRows[] = $classRow;
-    }
+if (!$classQuery) {
+    failSitemap('classes', $conn->error);
+}
+while ($classRow = $classQuery->fetch_assoc()) {
+    $classRows[] = $classRow;
 }
 
 $bookRows = [];
@@ -176,10 +201,11 @@ $bookQuery = $conn->query('SELECT b.class_id, b.book_id, b.book_name,
     ) AS has_quiz_questions
     FROM book b
     ORDER BY b.class_id ASC, b.book_name ASC');
-if ($bookQuery) {
-    while ($bookRow = $bookQuery->fetch_assoc()) {
-        $bookRows[] = $bookRow;
-    }
+if (!$bookQuery) {
+    failSitemap('books', $conn->error);
+}
+while ($bookRow = $bookQuery->fetch_assoc()) {
+    $bookRows[] = $bookRow;
 }
 
 foreach ($classRows as $classRow) {
@@ -229,8 +255,10 @@ $chapterQuery = $conn->query('SELECT ch.class_id, ch.chapter_no, ch.chapter_name
         WHERE m.chapter_id = ch.chapter_id AND m.class_id = ch.class_id AND m.book_id = ch.book_id
     )
     ORDER BY ch.class_id ASC, b.book_id ASC, ch.chapter_no ASC');
-if ($chapterQuery) {
-    while ($chapterRow = $chapterQuery->fetch_assoc()) {
+if (!$chapterQuery) {
+    failSitemap('chapters', $conn->error);
+}
+while ($chapterRow = $chapterQuery->fetch_assoc()) {
         $classId = (int) ($chapterRow['class_id'] ?? 0);
         $bookName = trim((string) ($chapterRow['book_name'] ?? ''));
         $chapterName = trim((string) ($chapterRow['chapter_name'] ?? ''));
@@ -245,17 +273,22 @@ if ($chapterQuery) {
         $cleanedChapterName = trim($cleanedChapterName, ' -');
         $chapterPart = $chapterNo > 0 ? 'chapter-' . $chapterNo . '-' . $cleanedChapterName : $cleanedChapterName;
         addUrl($urls, $baseUrl, '/class-' . $classId . '-' . toSlug($bookName) . '-' . toSlug($chapterPart) . '-mcqs-with-explanations', 'weekly', '0.7', $today);
-    }
 }
 
 ksort($urls, SORT_NATURAL | SORT_FLAG_CASE);
+
+if (count($urls) > 50000) {
+    failSitemap('URL limit', 'The URL set exceeds the 50,000 URL limit for a single sitemap.');
+}
 
 echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
 echo '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";
 foreach ($urls as $url) {
     echo "  <url>\n";
     echo '    <loc>' . xmlEscape($url['loc']) . "</loc>\n";
-    echo '    <lastmod>' . xmlEscape($url['lastmod']) . "</lastmod>\n";
+    if ($url['lastmod'] !== null) {
+        echo '    <lastmod>' . xmlEscape($url['lastmod']) . "</lastmod>\n";
+    }
     echo "  </url>\n";
 }
 echo "</urlset>\n";
