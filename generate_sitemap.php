@@ -1,6 +1,8 @@
 <?php
+ob_start();
 require_once 'db_connect.php';
 require_once __DIR__ . '/config/env.php';
+ob_end_clean();
 
 header('Content-Type: application/xml; charset=UTF-8');
 $configuredBaseUrl = trim((string) EnvLoader::get('PUBLIC_SITE_URL', EnvLoader::get('BASE_URL', '')));
@@ -26,6 +28,21 @@ function failSitemap(string $context, string $error): never
     http_response_code(503);
     header('Content-Type: text/plain; charset=UTF-8');
     exit('Sitemap is temporarily unavailable.');
+}
+
+function querySitemap(mysqli $conn, string $sql, string $context): mysqli_result
+{
+    try {
+        $result = $conn->query($sql);
+    } catch (Throwable $exception) {
+        failSitemap($context, $exception->getMessage());
+    }
+
+    if (!$result instanceof mysqli_result) {
+        failSitemap($context, $conn->error);
+    }
+
+    return $result;
 }
 
 function toSlug(string $value): string
@@ -148,16 +165,15 @@ addUrl($urls, $baseUrl, '/class-notes', 'weekly', '0.9', $today);
 
 // Publish clean, indexable landing URLs for every available class/subject and
 // chapter combination. Search and file-type filters stay out of the sitemap.
-$classNotesQuery = $conn->query("SELECT DISTINCT n.class, n.subject, n.chapter, ch.chapter_no
+$classNotesQuery = querySitemap($conn, "SELECT DISTINCT n.class, n.subject, n.chapter, ch.chapter_no
     FROM class_notes n
     LEFT JOIN chapter ch
-      ON ch.class_id = n.class AND ch.book_name = n.subject AND ch.chapter_name = n.chapter
+      ON ch.class_id = n.class
+      AND ch.book_name COLLATE utf8mb4_general_ci = n.subject COLLATE utf8mb4_general_ci
+      AND ch.chapter_name COLLATE utf8mb4_general_ci = n.chapter COLLATE utf8mb4_general_ci
     WHERE n.status = 'approved' AND n.class IS NOT NULL AND n.class <> ''
       AND n.subject IS NOT NULL AND n.subject <> ''
-    ORDER BY n.class ASC, n.subject ASC, ch.chapter_no ASC, n.chapter ASC");
-if (!$classNotesQuery) {
-    failSitemap('class notes', $conn->error);
-}
+    ORDER BY n.class ASC, n.subject ASC, ch.chapter_no ASC, n.chapter ASC", 'class notes');
 while ($classNoteRoute = $classNotesQuery->fetch_assoc()) {
         $noteClass = trim((string) ($classNoteRoute['class'] ?? ''));
         $noteSubject = toSlug((string) ($classNoteRoute['subject'] ?? ''));
@@ -184,26 +200,20 @@ addUrl($urls, $baseUrl, '/university-pastpaper-and-test-papers', 'weekly', '0.8'
 addUrl($urls, $baseUrl, '/class-9-10-11-12-test-series-for-board-exams', 'weekly', '0.9', $today);
 
 $classRows = [];
-$classQuery = $conn->query('SELECT class_id, class_name FROM class ORDER BY class_id ASC');
-if (!$classQuery) {
-    failSitemap('classes', $conn->error);
-}
+$classQuery = querySitemap($conn, 'SELECT class_id, class_name FROM class ORDER BY class_id ASC', 'classes');
 while ($classRow = $classQuery->fetch_assoc()) {
     $classRows[] = $classRow;
 }
 
 $bookRows = [];
-$bookQuery = $conn->query('SELECT b.class_id, b.book_id, b.book_name,
+$bookQuery = querySitemap($conn, 'SELECT b.class_id, b.book_id, b.book_name,
     EXISTS (
         SELECT 1 FROM mcqs m
         WHERE m.class_id = b.class_id AND m.book_id = b.book_id
           AND m.correct_option IS NOT NULL AND m.correct_option <> ""
     ) AS has_quiz_questions
     FROM book b
-    ORDER BY b.class_id ASC, b.book_name ASC');
-if (!$bookQuery) {
-    failSitemap('books', $conn->error);
-}
+    ORDER BY b.class_id ASC, b.book_name ASC', 'books');
 while ($bookRow = $bookQuery->fetch_assoc()) {
     $bookRows[] = $bookRow;
 }
@@ -247,17 +257,14 @@ foreach ($bookRows as $bookRow) {
 }
 
 $chapterRows = [];
-$chapterQuery = $conn->query('SELECT ch.class_id, ch.chapter_no, ch.chapter_name, b.book_name
+$chapterQuery = querySitemap($conn, 'SELECT ch.class_id, ch.chapter_no, ch.chapter_name, b.book_name
     FROM chapter ch
     JOIN book b ON b.book_id = ch.book_id
     WHERE EXISTS (
         SELECT 1 FROM mcqs m
         WHERE m.chapter_id = ch.chapter_id AND m.class_id = ch.class_id AND m.book_id = ch.book_id
     )
-    ORDER BY ch.class_id ASC, b.book_id ASC, ch.chapter_no ASC');
-if (!$chapterQuery) {
-    failSitemap('chapters', $conn->error);
-}
+    ORDER BY ch.class_id ASC, b.book_id ASC, ch.chapter_no ASC', 'chapters');
 while ($chapterRow = $chapterQuery->fetch_assoc()) {
         $classId = (int) ($chapterRow['class_id'] ?? 0);
         $bookName = trim((string) ($chapterRow['book_name'] ?? ''));
