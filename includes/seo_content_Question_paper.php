@@ -256,7 +256,7 @@ function getQuestionPaperSeoContent(int $classId, string $bookName): array
 
     $subject = $profile['label'];
     $ordinal = qpSeoClassOrdinal($classId);
-    $level = in_array($classId, [9, 10], true) ? 'Matric' : 'Intermediate';
+    $level = in_array($classId, [9, 10], true) ? 'Matric' : (in_array($classId, [11, 12], true) ? 'Intermediate' : 'course');
     $classProfile = qpSeoClassProfile($classId);
     $classSubjectFocus = qpSeoClassSubjectFocus($classId, $bookKey, $subject);
     $paperTypes = 'MCQs, short questions and long questions';
@@ -304,12 +304,12 @@ function getQuestionPaperSeoContent(int $classId, string $bookName): array
         'description' => "Generate a chapter-wise {$ordinal} Class {$subject} question paper for Punjab Board preparation. Create printable MCQs, short and long questions online.",
         'keywords' => implode(', ', $keywords),
         'heading' => "{$ordinal} Class {$subject} Question Paper Generator",
-        'intro' => "Create a chapter-wise {$subject} paper for {$ordinal} Class {$classProfile['stage']} preparation. Select the required chapters and generate a structured assessment with {$paperTypes} for classroom tests, homework, revision or exam practice.",
+        'intro' => "Create a chapter-wise {$subject} practice paper for Class {$classId}. Select the required chapters and generate a structured assessment with {$paperTypes} for classroom tests, homework, revision or exam practice.",
         'profile' => $profile,
         'class_profile' => $classProfile,
         'class_subject_focus' => $classSubjectFocus,
         'long_form_sections' => qpSeoLongFormSections($classId, $subject, $ordinal, $level, $profile, $classProfile, $classSubjectFocus),
-        'faqs' => $faqs,
+        'faqs' => array_slice($faqs, 0, 3),
     ];
 }
 
@@ -325,80 +325,10 @@ function qpSeoLongFormSections(
 {
     return [
         [
-            'heading' => "{$subject} assessment at the {$classProfile['stage']} stage",
+            'heading' => "Review your {$subject} paper",
             'paragraphs' => [
-                "Class {$classId} is {$classProfile['teaching_context']}. A useful {$subject} paper should therefore do more than collect random questions. It should represent the chapters actually taught, use language appropriate to this stage and give students a fair opportunity to demonstrate both knowledge and method.",
-                "{$classSubjectFocus} The generator supports {$profile['assessment']}. Automatic selection provides a starting point, while manual controls let the paper setter change chapter weight and question quantities after reviewing what is available.",
-            ],
-        ],
-        [
-            'heading' => "A Class {$classId} paper balance for {$subject}",
-            'paragraphs' => [
-                "{$classProfile['paper_balance']} This makes the paper more diagnostic: a teacher can see whether a student needs to revise factual knowledge, practise a method or improve the organization of a longer response.",
-                "{$classProfile['student_need']} When reviewing an automatically prepared selection, check that the wording, depth and expected response are appropriate for {$classProfile['stage']} rather than borrowing expectations from a lower or higher class.",
-            ],
-        ],
-        [
-            'heading' => "What a strong {$subject} assessment should measure",
-            'paragraphs' => [
-                "In {$subject}, effective assessment should cover more than memorization. Important areas include {$profile['concepts']}. A balanced paper checks whether students can recognize correct information, explain an idea in their own words, connect related concepts and complete longer responses with an appropriate method. The exact balance depends on the chapters selected and the purpose of the test. A short classroom quiz may emphasize key terms and basic understanding, while a terminal or pre-board paper should sample a wider range of content and cognitive difficulty.",
-                "Question variety also gives a clearer picture of student learning. MCQs can quickly identify misconceptions and test coverage across several topics. Short questions can examine definitions, comparisons, reasons, steps or small applications. Long questions can require organized explanation, calculations, diagrams, evidence or multi-stage reasoning. By distributing these formats across selected chapters, the generator helps avoid a paper that is accidentally dominated by one narrow topic. Teachers can still review every selection and adjust quantities before finalizing the assessment.",
-            ],
-        ],
-        [
-            'heading' => "Chapter-wise selection and syllabus control",
-            'paragraphs' => [
-                "Chapter-wise paper creation is valuable because teaching schedules are rarely identical in every school. One class may have completed the first three chapters, another may be revising a difficult unit, and an academy may want a test that combines topics from different parts of the book. On this page, users can choose only the chapters relevant to their current plan. This keeps the generated {$subject} paper aligned with classroom progress and prevents students from being assessed on material that has not yet been covered.",
-                "The chapter controls also support targeted intervention. If students are struggling with a specific area, a teacher can build a focused test around that chapter and include enough short or long questions to reveal where the difficulty lies. For broader revision, several chapters can be combined to test retention and connections across the syllabus. Full-syllabus selection is useful near examinations, but smaller chapter groups often work better during teaching because feedback can be acted on immediately. This flexible approach is more useful than relying on a fixed paper that cannot reflect the actual learning sequence.",
-            ],
-        ],
-        [
-            'heading' => "Using MCQs, short questions and long questions effectively",
-            'paragraphs' => [
-                "Each question type serves a different purpose in a {$ordinal} Class {$subject} paper. MCQs are useful for broad coverage, quick checking and identifying common misconceptions. Good MCQs should not depend only on obvious recall; they can also ask students to distinguish similar ideas, choose a correct application or identify an error. Short questions should require concise but meaningful responses. Depending on the subject, they may test a definition, a reason, a comparison, a formula, a process, an example or a brief interpretation.",
-                "Long questions provide space for deeper assessment. They can test whether students organize information logically, show complete working, use correct terminology and connect several parts of a topic. A well-designed paper does not simply maximize the number of questions. It uses an achievable quantity that matches the available time and the expected depth of response. The generator displays the distribution so the teacher can check totals before moving forward. This makes it easier to maintain a purposeful mix instead of adding questions until the paper becomes unnecessarily long or repetitive.",
-            ],
-        ],
-        [
-            'heading' => "Class {$classId} preparation priorities for {$subject}",
-            'paragraphs' => [
-                "Students preparing for Class {$classId} {$subject} should review {$classProfile['review_priority']} and give attention to {$profile['skills']}. These skills develop through active practice rather than reading alone. A generated paper can be used under timed conditions, as an open-book learning activity or as a guided classroom exercise.",
-                "Common problems in {$subject} include {$profile['mistakes']}. A useful practice paper should expose these weaknesses early enough for students to correct them. For example, a learner may know the topic but lose marks because the response is incomplete, poorly organized or technically inaccurate. Repeated chapter-wise testing makes those patterns visible. The objective is not to produce more tests for their own sake; it is to create focused evidence that helps the teacher decide what should be retaught, practised or explained differently.",
-            ],
-        ],
-        [
-            'heading' => "Punjab Board and BISE-oriented paper practice",
-            'paragraphs' => [
-                "Students in Punjab often prepare for assessment formats that include objective and subjective sections. A Punjab Board-oriented {$subject} paper therefore benefits from clear question grouping, sensible marks distribution and coverage of textbook concepts. This generator organizes MCQs, short questions and long questions in a familiar way, making it useful for BISE-related classroom preparation. However, official pairing schemes, marks, syllabus notices and examination policies can change. Teachers should compare the final paper with the current instructions issued by their relevant board or institution.",
-                "The tool is intended as a flexible paper-making resource, not as a claim that every generated selection is an official board paper. Its value lies in helping educators create structured practice from the available question bank while retaining control over chapter choice and quantity. Schools in Lahore, Gujranwala, Faisalabad, Multan, Rawalpindi, Sargodha, Sahiwal, Bahawalpur and other Punjab regions can adapt the result to local schedules. The same workflow can also support institutions elsewhere in Pakistan when the available book and question content match their teaching requirements.",
-            ],
-        ],
-        [
-            'heading' => "How teachers and academies can use generated papers",
-            'paragraphs' => [
-                "Teachers can use the {$subject} paper generator at several points in the learning cycle. A short diagnostic test at the start of a unit can reveal prior knowledge. A chapter test can check recent teaching. A mixed paper can measure whether students remember older topics while learning new ones. Near examinations, a broader paper can provide timed practice and help students manage their response order. Academy tutors can create parallel tests for different groups without rebuilding the layout each time, while school coordinators can use a common chapter plan to support consistent assessment.",
-                "Before printing, the paper setter should review the selected questions for duplication, difficulty, wording and chapter balance. It is also worth checking whether students have been taught the exact terminology or method expected by a question. Automatic selection saves time, but professional judgment remains important. A teacher may replace a question, alter the quantity from a chapter or choose manual selection when a specific learning outcome requires attention. The generator works best as an efficient assistant inside a thoughtful assessment process.",
-            ],
-        ],
-        [
-            'heading' => "A revision workflow for students",
-            'paragraphs' => [
-                "Students can use generated papers as part of a repeatable revision routine. Begin with {$profile['revision']}. Then attempt a chapter-wise paper without looking at notes. Mark uncertain questions during the attempt, but continue working so the final result reflects both knowledge and time management. After finishing, review every error and classify it: missing knowledge, misunderstood concept, careless mistake, weak presentation or lack of time. This classification is more useful than recording only a total score because it identifies the action needed before the next attempt.",
-                "A second paper should not be attempted immediately with the same mistakes still fresh but unresolved. First revise the weak areas, redo difficult examples and explain the topic aloud or in writing. Then generate another paper from the same chapters or combine them with earlier units. Over several attempts, students should see fewer repeated errors and more complete answers. This process supports retrieval practice, spaced revision and exam confidence. It also gives parents and tutors clearer evidence of progress than passive reading or highlighting alone.",
-            ],
-        ],
-        [
-            'heading' => "Quality checks before finalizing a question paper",
-            'paragraphs' => [
-                "A final review improves both fairness and usability. Confirm that the selected chapters match the announced syllabus and that the total number of questions is realistic for the available time. Check that objective questions have one defensible answer, short questions are precise, and long questions clearly indicate what students must explain or calculate. The paper should include a suitable range of easy, moderate and challenging items. If every question tests the same small skill, the result will not provide a reliable picture of overall learning.",
-                "Presentation also matters. Instructions should be clear, question numbering should be consistent and any required parts should be visible. Technical terms, names, formulas and spellings need checking, particularly in subjects where a small error changes meaning. When the paper is intended for formal school use, the teacher may add institution details, time, marks and specific attempt instructions during the final preparation stage. A careful review takes only a few minutes but can prevent confusion during the test and reduce disputes during marking.",
-            ],
-        ],
-        [
-            'heading' => "Why online paper generation saves preparation time",
-            'paragraphs' => [
-                "Creating papers manually involves searching through books or files, copying questions, balancing chapters, formatting sections and checking totals. That work is repeated every time a new test is needed. An online {$subject} question paper generator reduces the repetitive part by bringing chapter selection and question distribution into one workflow. Teachers can start with automatic selection, inspect the result and make manual changes where necessary. The saved time can be used for lesson preparation, feedback, marking criteria or support for students who need additional explanation.",
-                "Efficiency should not mean generic assessment. Because the generator responds to the selected class, book and chapters, the output remains connected to the intended course. The long-form guidance on this page also explains how to use the tool responsibly rather than presenting it as a one-click replacement for a teacher. For {$ordinal} Class {$subject}, the strongest results come from combining a structured question bank with knowledge of the students, the current syllabus and the purpose of the test. That balance supports useful, printable and repeatable assessment practice.",
+                "Check the selected chapters, question counts and marks before printing. Use your current textbook and official board instructions to confirm coverage.",
+                "For {$subject}, pay particular attention to {$profile['mistakes']}. Adjust questions to the topics taught and the time available.",
             ],
         ],
     ];
@@ -419,7 +349,7 @@ function renderQuestionPaperSeoContent(array $content): void
             <article class="feature-card">
                 <div class="feature-text">
                     <strong>Subject-focused assessment</strong>
-                    <p>This <?= $subject ?> generator covers <?= $e($profile['focus']) ?>.</p>
+                    <p>Build <?= $subject ?> practice around the chapters and questions available above.</p>
                 </div>
             </article>
             <article class="feature-card">
@@ -471,19 +401,5 @@ function renderQuestionPaperSeoContent(array $content): void
         </div>
     </section>
 
-    <script type="application/ld+json">
-    <?= json_encode([
-        '@context' => 'https://schema.org',
-        '@type' => 'FAQPage',
-        'mainEntity' => array_map(static fn (array $faq): array => [
-            '@type' => 'Question',
-            'name' => $faq['question'],
-            'acceptedAnswer' => [
-                '@type' => 'Answer',
-                'text' => $faq['answer'],
-            ],
-        ], $content['faqs']),
-    ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT) ?>
-    </script>
     <?php
 }

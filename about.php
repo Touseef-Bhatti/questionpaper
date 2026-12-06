@@ -59,15 +59,8 @@ $dailyQuizSessions =
         'description' => 'Learn how Ahmad Learning Hub helps Pakistani students, teachers and tutors create question papers, practise MCQs, use study notes and host quizzes.',
         'canonical' => alh_seo_absolute_url('/about'),
         'page_type' => 'AboutPage',
-        'include_title' => false,
-        'include_description' => false,
         'include_keywords' => false,
-        'include_robots' => false,
-        'include_author' => false,
     ]); ?>
-    <meta name="description" content="Learn how Ahmad Learning Hub helps Pakistani students, teachers and tutors create question papers, practise MCQs, use study notes and host quizzes.">
-    <meta name="keywords" content="Online question paper generator, 9 th class, 10th class question paper generator, chapter wise question paper generator, online MCQs test, online quiz hosting, question paper generating, Ahmad Learning Hub, M Arshad Bhatti, Sheikhupura academy">
-    <title>About Ahmad Learning Hub | Pakistan Exam Preparation</title>
     <link rel="stylesheet" href="css/main.css">
     <link rel="stylesheet" href="css/about.css">
 </head>
@@ -128,9 +121,9 @@ $dailyQuizSessions =
                         </div>
                     </div>
                     <div>
-                        <h2 style="font-size: 2.5rem; margin-bottom: 1rem; color: #333;">Our Founder & Vision</h2>
+                        <h2 style="font-size: 2.5rem; margin-bottom: 1rem; color: #333;">The academy behind this website</h2>
                         <p style="font-size: 1.15rem; line-height: 1.8; color: #555; margin-bottom: 1.5rem;">
-                            Ahmad Learning Hub is the visionary project of <strong>M Arshad Bhatti</strong>. Under his dedicated supervision, they successfully run a physical academy, <strong>Ahmad Learning Hub</strong>, located in <strong>Sheikhupura</strong>.
+                            <strong>M Arshad Bhatti</strong> founded Ahmad Learning Hub in <strong>Sheikhupura, Punjab</strong>. The academy and this website support classroom teaching and exam practice.
                         </p>
                         <p style="font-size: 1.15rem; line-height: 1.8; color: #555;">
                             This digital platform was built to extend classroom and academy support through a question-paper generator, MCQs practice, theoretical questions, study resources, and live quiz hosting for the classes and subjects currently available.
@@ -144,7 +137,7 @@ $dailyQuizSessions =
         <!-- Features Grid -->
         <section class="features-section">
             <div class="container">
-                <h2 class="text-center mb-4">Our Powerful Features</h2>
+                <h2 class="text-center mb-4">Tools for teaching and revision</h2>
                 <div class="features-grid">
                     <a href="online-question-paper-generator" class="feature-card animate-on-scroll">
                         <div class="feature-icon"><i class="fas fa-robot"></i></div>
@@ -170,7 +163,7 @@ $dailyQuizSessions =
                         <p>Access uploaded notes and study resources organized by the classes, books, and chapters available on the platform.</p>
                         <div class="feature-link">View Notes <i class="fas fa-arrow-right"></i></div>
                     </a>
-                    <a href="select_class.php" class="feature-card animate-on-scroll">
+                    <a href="/class-9th-and-10th-online-question-paper-generator" class="feature-card animate-on-scroll">
                         <div class="feature-icon"><i class="fas fa-brain"></i></div>
                         <h3>Smart Paper Generation</h3>
                         <p>Select chapters and question types to create a printable practice paper for school, academy, or independent revision.</p>

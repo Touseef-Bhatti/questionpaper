@@ -8,18 +8,9 @@
  * that is not eligible for Google's rich results.
  */
 
-if (!function_exists('alh_seo_site_url')) {
-    function alh_seo_site_url(): string
+if (!function_exists('alh_seo_public_origin')) {
+    function alh_seo_public_origin(): string
     {
-        // Keep local canonical/OG URLs local during development. The request
-        // host is used so ports such as localhost:8001 are preserved, while
-        // production continues to use the configured public domain below.
-        $requestHost = trim((string) ($_SERVER['HTTP_HOST'] ?? ''));
-        if ($requestHost !== '' && preg_match('/^(?:localhost|127\.0\.0\.1|::1)(?::\d+)?$/i', $requestHost)) {
-            $isHttps = !empty($_SERVER['HTTPS']) && strtolower((string) $_SERVER['HTTPS']) !== 'off';
-            return ($isHttps ? 'https://' : 'http://') . $requestHost;
-        }
-
         $configured = '';
         if (class_exists('EnvLoader')) {
             $configured = trim((string) EnvLoader::get('PUBLIC_SITE_URL', ''));
@@ -28,11 +19,34 @@ if (!function_exists('alh_seo_site_url')) {
             }
         }
 
-        if ($configured === '' || preg_match('/localhost|127\.0\.0\.1|\.local(?:$|\/)/i', $configured)) {
-            $configured = 'https://ahmadlearninghub.com.pk';
+        $parts = parse_url($configured);
+        $host = is_array($parts) ? strtolower((string) ($parts['host'] ?? '')) : '';
+        if (!is_array($parts) || ($parts['scheme'] ?? '') !== 'https' || $host === ''
+            || preg_match('/(?:^|\.)(?:localhost|local)$|^127\.|^\[?::1\]?$/i', $host)
+            || !empty($parts['user']) || !empty($parts['pass'])
+            || isset($parts['query']) || isset($parts['fragment'])
+            || !in_array($parts['path'] ?? '', ['', '/'], true)) {
+            return 'https://ahmadlearninghub.com.pk';
+        }
+        if (in_array($host, ['ahmadlearninghub.com.pk', 'www.ahmadlearninghub.com.pk'], true)) {
+            return 'https://ahmadlearninghub.com.pk';
         }
 
         return rtrim($configured, '/');
+    }
+}
+
+if (!function_exists('alh_seo_site_url')) {
+    function alh_seo_site_url(): string
+    {
+        // Development metadata stays on the actual local origin, including its port.
+        $requestHost = trim((string) ($_SERVER['HTTP_HOST'] ?? ''));
+        if ($requestHost !== '' && preg_match('/^(?:localhost|127\.0\.0\.1|\[::1\])(?::\d+)?$/i', $requestHost)) {
+            $isHttps = !empty($_SERVER['HTTPS']) && strtolower((string) $_SERVER['HTTPS']) !== 'off';
+            return ($isHttps ? 'https://' : 'http://') . $requestHost;
+        }
+
+        return alh_seo_public_origin();
     }
 }
 
@@ -60,6 +74,13 @@ if (!function_exists('alh_seo_current_path')) {
 
         $legacyRoutes = [
             '/index.php' => '/',
+            '/about.php' => '/about',
+            '/contact.php' => '/contact',
+            '/privacy-policy.php' => '/privacy-policy',
+            '/terms-and-conditions.php' => '/terms-and-conditions',
+            '/questionPaperFromTopic/home.php' => '/online-question-paper-generator',
+            '/quiz/online_quiz_join.php' => '/online_quiz_join',
+            '/uploadingNotesForClasses/index.php' => '/class-notes',
             '/index' => '/',
             '/home' => '/online-question-paper-generator',
             '/home.php' => '/online-question-paper-generator',
@@ -76,6 +97,7 @@ if (!function_exists('alh_seo_current_path')) {
             '/notes/textbooks' => '/textbooks',
             '/mcqs.php' => '/class-9-10-11-12-mcqs-for-board-exams',
             '/notes/mcqs.php' => '/class-9-10-11-12-mcqs-for-board-exams',
+            '/notes/Mcqs/index.php' => '/class-9-10-11-12-mcqs-for-board-exams',
             '/examPreparation/select_class_for_test.php' => '/class-9-10-11-12-test-series-for-board-exams',
         ];
 
@@ -114,7 +136,7 @@ if (!function_exists('alh_seo_graph')) {
                     'url' => $siteUrl,
                     'logo' => [
                         '@type' => 'ImageObject',
-                        'url' => $image,
+                        'url' => alh_seo_absolute_url('/favicon/web-app-manifest-512x512.png'),
                     ],
                     'areaServed' => [
                         '@type' => 'Country',
@@ -166,10 +188,17 @@ if (!function_exists('alh_render_seo_head')) {
         $canonical = (string) ($options['canonical'] ?? alh_seo_absolute_url(alh_seo_current_path()));
         $image = (string) ($options['image'] ?? alh_seo_absolute_url('/favicon/web-app-manifest-512x512.png'));
         $type = (string) ($options['type'] ?? 'website');
-        $robots = (string) ($options['robots'] ?? 'index, follow, max-image-preview:large');
+        $defaultRobots = http_response_code() >= 400 ? 'noindex, follow' : 'index, follow, max-image-preview:large';
+        foreach (headers_list() as $responseHeader) {
+            if (stripos($responseHeader, 'X-Robots-Tag:') === 0 && stripos($responseHeader, 'noindex') !== false) {
+                $defaultRobots = 'noindex, follow';
+                break;
+            }
+        }
+        $robots = (string) ($options['robots'] ?? $defaultRobots);
         $includeTitle = (bool) ($options['include_title'] ?? true);
         $includeDescription = (bool) ($options['include_description'] ?? true);
-        $includeKeywords = (bool) ($options['include_keywords'] ?? true);
+        $includeKeywords = (bool) ($options['include_keywords'] ?? false);
         $includeRobots = (bool) ($options['include_robots'] ?? true);
         $includeAuthor = (bool) ($options['include_author'] ?? true);
         $contentLanguage = trim((string) ($options['content_language'] ?? 'en-PK'));

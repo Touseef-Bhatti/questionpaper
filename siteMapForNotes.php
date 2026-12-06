@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/db_connect.php';
 require_once __DIR__ . '/config/env.php';
+require_once __DIR__ . '/includes/seo.php';
 
 const ALH_NOTES_SITEMAP_BATCH_SIZE = 25000; // two URLs per note; stay below Google's 50,000 URL limit.
 const ALH_NOTES_SITEMAP_ROUTE = '/sitemap-notes.xml';
@@ -14,12 +15,7 @@ function alhNotesSitemapEscape(string $value): string
 
 function alhNotesSitemapBaseUrl(): string
 {
-    $configured = trim((string) EnvLoader::get('PUBLIC_SITE_URL', EnvLoader::get('BASE_URL', '')));
-    if ($configured === '' || preg_match('/localhost|127\.0\.0\.1|\.local(?:$|\/)/i', $configured)) {
-        $configured = 'https://ahmadlearninghub.com.pk';
-    }
-
-    return rtrim($configured, '/');
+    return alh_seo_public_origin();
 }
 
 function alhNotesSitemapSlug(string $value, string $fallback): string
@@ -35,16 +31,14 @@ function alhNotesSitemapNotePaths(array $note): array
     $class = (string) ($note['class'] ?? '9');
     $subject = alhNotesSitemapSlug((string) ($note['subject'] ?? ''), 'general');
     $title = alhNotesSitemapSlug((string) ($note['title'] ?? ''), 'study-notes');
-    $id = (int) ($note['id'] ?? 0);
-
-    $notePath = '/class-' . rawurlencode($class) . '-' . $subject . '-' . $title . '-' . $id;
+    $notePath = '/class-' . rawurlencode($class) . '-' . $subject . '-' . $title;
     $downloadParts = ['class-' . alhNotesSitemapSlug($class, '9'), $subject];
     $chapter = trim((string) ($note['chapter'] ?? ''));
     if ($chapter !== '') {
         $downloadParts[] = alhNotesSitemapSlug($chapter, 'chapter');
     }
     $downloadParts[] = $title;
-    $downloadPath = '/download-notes/' . implode('-', $downloadParts) . '-' . $id;
+    $downloadPath = '/download-notes/' . implode('-', $downloadParts);
 
     return [$notePath, $downloadPath];
 }
@@ -86,13 +80,21 @@ function alhNotesSitemapSendUrlset(mysqli $conn, string $baseUrl, int $part, int
     header('Content-Type: application/xml; charset=UTF-8');
     echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
     echo '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";
+    $publishedPaths = [];
     while ($note = $result->fetch_assoc()) {
         $lastModified = strtotime((string) ($note['last_modified'] ?? ''));
-        $lastMod = $lastModified ? date('Y-m-d', $lastModified) : date('Y-m-d');
+        $lastMod = $lastModified ? date('Y-m-d', $lastModified) : null;
         foreach (alhNotesSitemapNotePaths($note) as $path) {
+            // Repeated uploads can resolve to the same public slug.
+            if (isset($publishedPaths[$path])) {
+                continue;
+            }
+            $publishedPaths[$path] = true;
             echo "  <url>\n";
             echo '    <loc>' . alhNotesSitemapEscape($baseUrl . $path) . "</loc>\n";
-            echo '    <lastmod>' . alhNotesSitemapEscape($lastMod) . "</lastmod>\n";
+            if ($lastMod !== null) {
+                echo '    <lastmod>' . alhNotesSitemapEscape($lastMod) . "</lastmod>\n";
+            }
             echo "  </url>\n";
         }
     }

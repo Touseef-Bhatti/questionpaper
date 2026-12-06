@@ -1,6 +1,7 @@
 <?php
 session_start();
 include '../db_connect.php';
+require_once dirname(__DIR__) . '/includes/public_not_found.php';
 
 $class_id = intval($_GET['class_id'] ?? 0);
 $class_slug = $_GET['class_slug'] ?? '';
@@ -22,13 +23,18 @@ if (!$class_id && !empty($class_slug)) {
     }
 }
 
-if (!$class_id) header("Location: index.php");
+if (!$class_id) {
+    alh_public_not_found('The requested class test series could not be found.');
+}
 
 
 $stmt = $conn->prepare("SELECT class_name FROM class WHERE class_id = ?");
 $stmt->bind_param("i", $class_id);
 $stmt->execute();
 $res = $stmt->get_result()->fetch_assoc();
+if (!$res) {
+    alh_public_not_found('The requested class test series could not be found.');
+}
 $className = $res['class_name'] ?? 'Class';
 $stmt->close();
 
@@ -43,8 +49,8 @@ while ($row = $result->fetch_assoc()) {
 $stmt->close();
 
 $displayClassName = $className;
-$pageTitle = $displayClassName . " Board Exam Preparation 2026 - Online Test Papers & Past Papers";
-$metaDescription = "Prepare for " . $displayClassName . " board exams with our comprehensive collection of past papers and test papers for all subjects.";
+$pageTitle = $displayClassName . " Test Series | Ahmad Learning Hub";
+$metaDescription = "Prepare for " . $displayClassName . " board exams with our available subject and chapter tests.";
 $metaKeywords = $displayClassName . ' board exam preparation, online test papers, past papers, Pakistan board exams';
 $assetBase = '../';
 $extraHead = '<link rel="stylesheet" href="' . $assetBase . 'css/exam_prep.css">';
@@ -53,8 +59,8 @@ include '../header.php';
 
 <div class="main-content container">
     <div class="prep-hero shadow-lg">
-        <h1>📖 <?= htmlspecialchars($className) ?> All Subjects Test Series For Board Exam 2026</h1>
-        <p>Expertly curated <strong>past papers</strong> and <strong>test papers</strong> for every major subject. Select your book to start practicing now.</p>
+        <h1>📖 <?= htmlspecialchars($className) ?> Subject-Wise Practice Tests</h1>
+        <p>Choose a subject to browse its available chapters and practice tests.</p>
     </div>
 
     <div class="selection-section mb-5">
@@ -79,43 +85,17 @@ include '../header.php';
         </div>
 
         <!-- SEO Blog Section -->
-        <article class="seo-blog-section" style="margin-top: 60px; background: #f8fafc; border-radius: 20px; padding: 40px; border: 1px solid #e2e8f0;">
-            <div class="blog-container">
-                <h2 class="blog-title" style="font-size: 2.2rem; font-weight: 800; color: #0f172a; margin-bottom: 30px;">Strategic Subject Selection for <?= htmlspecialchars($displayClassName) ?> Board Exam Preparations</h2>
-                <div class="blog-content" style="font-size: 1.1rem; line-height: 1.8; color: #475569;">
-                    <p>
-                        Choosing which subject to focus on is a critical decision in your <strong><?= htmlspecialchars($displayClassName) ?> board exam preparations</strong>. For students in <strong>Class 9, 10, 11, and 12</strong>, each subject carries its own set of challenges and marking criteria. Whether you are in <strong>school</strong> or <strong>college</strong>, a targeted approach to each book is the secret to a high aggregate. Our <strong>online exam preparation</strong> tools are designed to help you master each <strong><?= htmlspecialchars($displayClassName) ?></strong> book individually.
-                    </p>
-                    
-                    <h3 style="color: #1e293b; margin-top: 30px; margin-bottom: 15px;">Identifying High-Yield Topics in <?= htmlspecialchars($displayClassName) ?></h3>
-                    <p>
-                        Every examiner looks for certain "key concepts" in an <strong>exam test paper</strong>. By focusing on the <strong>important question of that selected book</strong>, you can ensure that you are spending your time efficiently. For <strong>matric</strong> students, subjects like Mathematics and Physics require rigorous practice of theorems and numericals. For <strong>inter</strong> students, especially those in Pre-Medical or Pre-Engineering, the depth of conceptual understanding required in <strong>college</strong> is much higher than in <strong>school</strong>.
-                    </p>
-
-                    <h3 style="color: #1e293b; margin-top: 30px; margin-bottom: 15px;">The Benefits of Subject-Wise Testing for <?= htmlspecialchars($displayClassName) ?></h3>
-                    <p>
-                        Randomly studying different books can lead to confusion. Instead, use our <strong>online exam preparation</strong> platform to dedicate entire days to a single subject. This "subject immersion" technique helps in better retention of complex information. When you generate a <strong>matric exam test paper</strong> or an <strong>inter</strong> mock exam, you are essentially rehearsing for the real board day.
-                    </p>
-
-                    <div style="background: white; padding: 25px; border-radius: 12px; margin: 30px 0; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);">
-                        <h4 style="color: #4f46e5; margin-bottom: 10px;"><i class="fas fa-check-circle"></i> Why <?= htmlspecialchars($displayClassName) ?> Prep Matters:</h4>
-                        <ul style="margin-bottom: 0; padding-left: 20px;">
-                            <li>Focuses on the unique <strong>exam test paper</strong> pattern of each board.</li>
-                            <li>Helps in mastering the <strong>important question of that selected book</strong>.</li>
-                            <li>Builds confidence for both <strong>school</strong> and <strong>college</strong> board exams.</li>
-                            <li>Provides a realistic simulation of <strong>Class 9-10-11-12</strong> board environments.</li>
-                        </ul>
-                    </div>
-
-                    <p>
-                        Ready to begin? Select a subject from the grid above to start your focused <strong>online exam preparation</strong> for <strong><?= htmlspecialchars($displayClassName) ?></strong>. Whether it's the complex reactions of Chemistry or the intricate details of English Literature, we have the right <strong>board exam preparations</strong> resources to help you succeed in <strong>Class 9, 10, 11, and 12</strong>.
-                    </p>
-                </div>
-            </div>
-        </article>
+        <article class="seo-blog-section" style="margin-top:40px;padding:24px">
+    <h2>Choose a subject for your next test</h2>
+    <p>The subject list above leads to available chapters and prepared tests. Pick the book you use in class so your revision follows the right course.</p>
+    <h3>Review after each attempt</h3>
+    <p>Work without notes, then check the result and revisit the textbook sections behind your mistakes. Keep a short list of topics to practise next.</p>
+    <p>These resources support revision. Check the current syllabus and assessment instructions from your school or board before using a test as a full exam paper.</p>
+    <p>You can also <a href="/study-material-for-board-exam-preparations">browse study material</a> or <a href="/class-9-and-10-online-mcqs-prepation-test">practise chapter-wise MCQs</a>.</p>
+</article>
 
         <div class="text-center mt-5">
-            <a href="<?= $assetBase ?>online-test-papers-preparation" class="btn btn-outline-secondary" style="border-radius: 12px; padding: 10px 25px;">
+            <a href="<?= $assetBase ?>class-9-10-11-12-test-series-for-board-exams" class="btn btn-outline-secondary" style="border-radius: 12px; padding: 10px 25px;">
                 <i class="fas fa-arrow-left"></i> Back to Classes
             </a>
         </div>
@@ -125,7 +105,7 @@ include '../header.php';
 <script>
     function selectBook(bookName) {
         // Updated to SEO-friendly URL pattern: class-X-SubjectName-chapterWise-test-series
-        window.location.href = '<?= $assetBase ?>class-<?= $class_id ?>-' + bookName + '-chapterWise-test-series';
+        window.location.href = '<?= $assetBase ?>class-<?= $class_id ?>-' + bookName + '-chapterwise-test-series-with-solutions';
     }
 </script>
 

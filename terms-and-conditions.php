@@ -16,14 +16,8 @@ require_once __DIR__ . '/includes/seo.php';
         'description' => 'Review the terms for using Ahmad Learning Hub question paper, MCQs, notes, exam preparation, AI and live quiz services.',
         'canonical' => alh_seo_absolute_url('/terms-and-conditions'),
         'page_type' => 'WebPage',
-        'include_title' => false,
-        'include_description' => false,
         'include_keywords' => false,
-        'include_robots' => false,
-        'include_author' => false,
     ]); ?>
-    <meta name="description" content="Terms and Conditions for using Ahmad Learning Hub educational tools, accounts, quizzes, AI-generated content, subscriptions, and study resources.">
-    <title>Terms and Conditions | Ahmad Learning Hub</title>
     <link rel="stylesheet" href="css/main.css">
     <link rel="stylesheet" href="css/legal.css">
 </head>

@@ -64,7 +64,6 @@ $alh_render_shell = !isset($skip_shell) && !isset($only_navbar) && !$alh_has_pri
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title><?= isset($pageTitle) ? htmlspecialchars($pageTitle) : 'Ahmad Learning Hub | Online Exam Preparation' ?></title>
 <?php if (isset($metaDescription)): ?><meta name="description" content="<?= htmlspecialchars($metaDescription) ?>"><?php endif; ?>
-<?php if (isset($metaKeywords)): ?><meta name="keywords" content="<?= htmlspecialchars($metaKeywords) ?>"><?php endif; ?>
 <?php alh_render_seo_head([
     'title' => $pageTitle ?? 'Ahmad Learning Hub',
     'description' => $metaDescription ?? 'Online question paper generation, MCQs practice, study notes, exam preparation and live quiz hosting for students and teachers in Pakistan.',
@@ -72,7 +71,7 @@ $alh_render_shell = !isset($skip_shell) && !isset($only_navbar) && !$alh_has_pri
     'include_title' => false,
     'include_description' => false,
     'include_keywords' => false,
-    'include_robots' => false,
+    'include_robots' => true,
     'include_author' => false,
 ]); ?>
 <?php endif; ?>
@@ -735,13 +734,13 @@ body { padding-top:var(--ah, 66px); }
 <nav class="ALH_nav" id="ALH_nav">
   <div class="ALH_inner">
 
-    <a href="<?= $assetBase ?>index.php" class="ALH_logo">AhmadLearningHub</a>
+    <a href="/" class="ALH_logo">AhmadLearningHub</a>
 
     <ul class="ALH_menu" id="ALH_menu">
 
       <!-- Home -->
       <li>
-        <a href="<?= $assetBase ?>index" class="ALH_link <?= (basename($current_page)=='index.php'||basename($current_page)=='') ? 'alh-active' : '' ?>">
+        <a href="/" class="ALH_link <?= (basename($current_page)=='index.php'||basename($current_page)=='') ? 'alh-active' : '' ?>">
           <i class="fas fa-home"></i> Home
         </a>
       </li>
@@ -1142,16 +1141,16 @@ document.querySelectorAll('.ALH_dbtn').forEach(btn=>{
 function alhGo(cls,action,grade){
     const base='<?= $assetBase ?>'; let url='';
     if(action==='generate_paper'){
-        if(grade==='9'||grade==='10') url=base+'Class-9-and-10-Online-Question-Paper-generator';
-        else if(grade==='college') url=base+'Class-11-and-12-Online-Question-Paper-generator';
+        if(grade==='9'||grade==='10') url=base+'class-9th-and-10th-online-question-paper-generator';
+        else if(grade==='college') url=base+'class-11-and-12-online-question-paper-generator';
         else if(grade==='university') url=base+'online-question-paper-generator';
         else {
-            if(cls==='School') url=base+'Class-9-and-10-Online-Question-Paper-generator';
-            else if(cls==='College') url=base+'Class-11-and-12-Online-Question-Paper-generator';
+            if(cls==='School') url=base+'class-9th-and-10th-online-question-paper-generator';
+            else if(cls==='College') url=base+'class-11-and-12-online-question-paper-generator';
             else url=base+'online-question-paper-generator';
         }
     } else if(action==='online_mcqs'){
-        if(cls==='School') url=base+'online-mcqs-test-for-9th-and-10th-board-exams';
+        if(cls==='School') url=base+'class-9-and-10-online-mcqs-prepation-test';
         else if(cls==='College') url=base+'class-11-and-12-online-mcqs-prepation-test';
         else if(cls==='University') url=base+'quiz/mcqs_topic.php';
     } else if(action==='board_exam_prep'){
@@ -1227,6 +1226,9 @@ syncMode();
 <?php if (basename($current_page) !== 'generate_question_paper.php'): ?>
 <script>
 (function () {
+    const currentPath = window.location.pathname.replace(/\/+$/, '') || '/';
+    if (currentPath === '/') return;
+
     const showSiteAdGate = function () {
         if (!window.ALHQuizAdGate) return;
         window.ALHQuizAdGate.gate({
@@ -1237,10 +1239,10 @@ syncMode();
     };
     if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', function () {
-            window.setTimeout(showSiteAdGate, 5000);
+            window.setTimeout(showSiteAdGate, 10000);
         }, { once: true });
     } else {
-        window.setTimeout(showSiteAdGate, 5000);
+        window.setTimeout(showSiteAdGate, 10000);
     }
 })();
 </script>

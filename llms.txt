@@ -11,11 +11,12 @@
 
 ## Core services
 
-- [Online AI question paper generator](https://ahmadlearninghub.com.pk/online-question-paper-generator): an easy, free workflow for teachers and learners worldwide to turn topics, PDFs, images or supported files into MCQs, short questions, long questions and printable PDF papers for any grade or subject.
+- [Online AI question paper generator](https://ahmadlearninghub.com.pk/online-question-paper-generator): an AI-assisted tool to create MCQs, short questions and long questions from topics or supported study files. Review the output before assessment use; plan limits apply.
 - [Online question paper generator for Class 9 and 10](https://ahmadlearninghub.com.pk/class-9th-and-10th-online-question-paper-generator): create chapter-wise papers with MCQs, short questions and long questions.
 - [Online question paper generator for Class 11 and 12](https://ahmadlearninghub.com.pk/class-11-and-12-online-question-paper-generator): prepare Intermediate and HSSC practice papers.
 - [Online MCQs tests](https://ahmadlearninghub.com.pk/class-9-and-10-online-mcqs-prepation-test): practise chapter-wise objective questions for Classes 9–12.
 - [Study materials and class notes](https://ahmadlearninghub.com.pk/study-material-for-board-exam-preparations): browse notes, textbooks and revision resources.
+- [Uploaded class notes](https://ahmadlearninghub.com.pk/class-notes): browse approved notes by class, subject and chapter. Availability depends on the uploaded material.
 - [Digital textbooks by class](https://ahmadlearninghub.com.pk/textbooks): browse official Punjab Board PDF textbooks grouped by class, aligned with the relevant syllabus and sourced from the Punjab Curriculum and Textbook Board website.
 - [Board exam preparation and test series](https://ahmadlearninghub.com.pk/class-9-10-11-12-test-series-for-board-exams): select a class and subject for online tests and revision.
 - [Online quiz hosting](https://ahmadlearninghub.com.pk/online-quiz-hosting): teachers can create timed live MCQ rooms, share a code and review participation and results.

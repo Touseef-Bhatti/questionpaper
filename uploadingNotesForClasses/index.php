@@ -101,7 +101,7 @@ if ($classFilter !== '' && $subjectFilter !== '' && in_array($classFilter, ['9',
 }
 
 // Build query for approved notes only
-$whereConditions = ["n.status = 'approved'"];
+$whereConditions = ["n.status = 'approved'", "n.drive_status = 'available'"];
 $params = [];
 $types = '';
 
@@ -304,7 +304,7 @@ function cnFormatSize($bytes) {
 }
 
 function cnNoteUrl($assetBase, $note) {
-    return ($assetBase ?? '') . 'class-' . rawurlencode((string)$note['class']) . '-' . cnSlugify($note['subject'] ?? 'general') . '-' . cnSlugify($note['title'] ?? 'study-notes') . '-' . (int)$note['id'];
+    return ($assetBase ?? '') . 'class-' . rawurlencode((string)$note['class']) . '-' . cnSlugify($note['subject'] ?? 'general') . '-' . cnSlugify($note['title'] ?? 'study-notes');
 }
 
 // File type color mapping
@@ -329,22 +329,8 @@ function cnGetTypeColor($mime) {
         'keywords' => $metaKeywords,
         'canonical' => $canonicalUrl,
         'page_type' => 'CollectionPage',
-        'include_title' => false,
-        'include_description' => false,
         'include_keywords' => false,
-        'include_robots' => false,
-        'include_author' => false,
     ]); ?>
-
-    <title><?= htmlspecialchars($pageTitle) ?></title>
-    <meta name="description" content="<?= htmlspecialchars($pageDescription) ?>">
-    <meta name="keywords" content="<?= htmlspecialchars($metaKeywords) ?>">
-    <meta name="robots" content="index, follow">
-
-    <meta property="og:title" content="<?= htmlspecialchars($pageTitle) ?>">
-    <meta property="og:description" content="<?= htmlspecialchars($pageDescription) ?>">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="<?= htmlspecialchars($currentUrl) ?>">
 
     <link rel="stylesheet" href="<?= $assetBase ?>css/main.css">
     <link rel="stylesheet" href="<?= $assetBase ?>css/notes.css">
@@ -1566,7 +1552,7 @@ function cnGetTypeColor($mime) {
                 <p>
                     Looking for more ways to prepare? Try our
                     <a href="<?= $assetBase ?>class-9-and-10-online-mcqs-prepation-test">free online MCQ practice tests</a>,
-                    <a href="<?= $assetBase ?>Class-9-and-10-Online-Question-Paper-generator">question paper generator</a>, or
+                    <a href="<?= $assetBase ?>class-9th-and-10th-online-question-paper-generator">question paper generator</a>, or
                     <a href="<?= $assetBase ?>class-9-10-11-12-test-series-for-board-exams">board exam test series</a>
                     to complement your studies.
                 </p>

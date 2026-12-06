@@ -1,26 +1,16 @@
+# One group gives search and answer-engine crawlers the same public policy.
 User-agent: *
-Allow: /
-
-# Keep search and answer-engine crawlers able to discover the public learning
-# pages. Private application routes are blocked below and by server headers.
 User-agent: Googlebot
-Allow: /
 User-agent: Bingbot
-Allow: /
+User-agent: OAI-SearchBot
 User-agent: GPTBot
-Allow: /
 User-agent: ChatGPT-User
-Allow: /
 User-agent: ClaudeBot
-Allow: /
 User-agent: PerplexityBot
-Allow: /
-
 # Allow access to CSS and JS files
 Allow: /css/
 Allow: /js/
 Allow: /images/
-
 # Disallow admin and private areas
 Disallow: /admin/
 Disallow: /config/
@@ -33,16 +23,13 @@ Disallow: /logs/
 Disallow: /storage/
 Disallow: /scratch/
 Disallow: /tests/
-
 # Private pages send noindex headers; allow Google to see those directives.
 Disallow: /search.php
 Disallow: /logout.php
-
 # Newsletter and API endpoints are handled by server rules and are not
 # included in the sitemap.
 Disallow: /check_email.php
 Disallow: /resend_verification_ajax.php
-
 # Block access to sensitive files and internal documentation. llms.txt is
 # intentionally public so AI systems can understand the site's official scope.
 Disallow: /*.sql
@@ -52,7 +39,7 @@ Disallow: /install.php
 Disallow: /payment/run_migration.php
 Disallow: /payment/migrate_database.php
 Disallow: /quiz/show_mcqs_table.php
-
 # Sitemap location
 Sitemap: https://ahmadlearninghub.com.pk/sitemap.xml
 Sitemap: https://ahmadlearninghub.com.pk/sitemap-notes.xml
+Sitemap: https://ahmadlearninghub.com.pk/BoardExamPreparation.xml

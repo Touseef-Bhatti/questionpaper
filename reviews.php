@@ -63,7 +63,7 @@ if ($tableExists && $_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?
                 $stmt->bind_param('issisi', $userId, $reviewerName, $reviewerEmail, $rating, $feedback, $isAnonymous);
                 if ($stmt->execute()) {
                     $_SESSION['site_review_submitted'] = true;
-                    header('Location: reviews.php?submitted=1#write-review');
+                    header('Location: /reviews?submitted=1#write-review');
                     exit;
                 }
                 $stmt->close();
@@ -153,14 +153,8 @@ function renderStars(int $rating): string {
         'description' => 'Read feedback from students and teachers about Ahmad Learning Hub question paper generation, MCQs practice, study resources and live quizzes.',
         'canonical' => alh_seo_absolute_url('/reviews'),
         'page_type' => 'CollectionPage',
-        'include_title' => false,
-        'include_description' => false,
         'include_keywords' => false,
-        'include_robots' => false,
-        'include_author' => false,
     ]); ?>
-    <meta name="description" content="Read feedback from students and teachers about Ahmad Learning Hub question paper generation, MCQs practice, study resources and live quizzes.">
-    <title>Ahmad Learning Hub Reviews | Question Papers, MCQs &amp; Quiz Tools</title>
     <link rel="stylesheet" href="css/main.css">
     <link rel="stylesheet" href="css/index.css">
 <style>
@@ -769,7 +763,7 @@ function renderStars(int $rating): string {
                     <?php if ($ratingFilter > 0): ?>
                         Showing <?= number_format($ratingCounts[$ratingFilter]) ?> <?= $ratingFilter ?>-star <?= $ratingCounts[$ratingFilter] === 1 ? 'review' : 'reviews' ?>
                         &nbsp;|&nbsp;
-                        <a class="clear-filter-link" href="reviews.php#reviews-list">Show all reviews</a>
+                        <a class="clear-filter-link" href="reviews#reviews-list">Show all reviews</a>
                     <?php else: ?>
                         Showing all <?= number_format($totalReviews) ?> reviews
                     <?php endif; ?>
@@ -789,7 +783,7 @@ function renderStars(int $rating): string {
                         ?>
                         <a
                             class="review-filter-btn <?= $ratingFilter === $filterStar ? 'active' : '' ?>"
-                            href="<?= $ratingFilter === $filterStar ? 'reviews.php#reviews-list' : 'reviews.php?rating=' . $filterStar . '#reviews-list' ?>"
+                            href="<?= $ratingFilter === $filterStar ? 'reviews#reviews-list' : 'reviews?rating=' . $filterStar . '#reviews-list' ?>"
                             aria-pressed="<?= $ratingFilter === $filterStar ? 'true' : 'false' ?>"
                             aria-label="<?= $filterStar ?> stars, <?= $filterCount ?> <?= $filterCount === 1 ? 'review' : 'reviews' ?>"
                         >
@@ -812,7 +806,7 @@ function renderStars(int $rating): string {
         <section class="review-form-wrap" id="write-review">
             <h2 class="review-form-title">Write a Review</h2>
             <p class="review-form-subtitle">Share your feedback about your learning experience.</p>
-            <form method="POST" action="reviews.php#write-review">
+            <form method="POST" action="/reviews#write-review">
                 <input type="hidden" name="action" value="submit_public_review">
                 <?php if (!$isLoggedIn): ?>
                     <div class="review-form-grid">
@@ -854,7 +848,7 @@ function renderStars(int $rating): string {
     <?php elseif (empty($reviews)): ?>
         <div class="empty-state" id="reviews-list">
             <?php if ($ratingFilter > 0): ?>
-                No <?= $ratingFilter ?>-star reviews are available. <a class="clear-filter-link" href="reviews.php#reviews-list">Show all reviews</a>.
+                No <?= $ratingFilter ?>-star reviews are available. <a class="clear-filter-link" href="reviews#reviews-list">Show all reviews</a>.
             <?php else: ?>
                 No reviews are available at the moment. Complete a quiz and submit feedback to be featured here.
             <?php endif; ?>

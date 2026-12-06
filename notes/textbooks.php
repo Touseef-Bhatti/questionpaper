@@ -286,7 +286,7 @@ $textbookStructuredData = [
                 <button type="button" class="reader-back" id="backToBooks"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Library</button>
                 <div class="reader-heading">
                     <p class="section-kicker">Now reading</p>
-                    <h1 id="viewerTitle">Select a book to start reading</h1>
+                    <h2 id="viewerTitle">Select a book to start reading</h2>
                     <p id="viewerMeta">Select a book · Punjab Board</p>
                 </div>
                 <div class="reader-actions">

@@ -9,7 +9,7 @@ function homeSearchDefaults(): array
 {
     return [
         ['id' => 0, 'title' => 'Question Paper Generator', 'description' => 'Create printable papers for school, college and university.', 'url' => 'class-9th-and-10th-online-question-paper-generator', 'icon' => 'fas fa-file-alt', 'keywords' => 'question paper, paper generator, exam maker, create test, board paper', 'synonyms' => 'paper builder, test maker, exam creator', 'is_quick_link' => 1, 'is_fallback' => 1, 'sort_order' => 10],
-        ['id' => 0, 'title' => 'Online MCQs Test', 'description' => 'Practise multiple-choice questions with instant results.', 'url' => 'online-mcqs-test-for-9th-and-10th-board-exams', 'icon' => 'fas fa-check-circle', 'keywords' => 'mcqs, quiz, online test, objective questions, practice', 'synonyms' => 'multiple choice questions, objective test, mock quiz', 'is_quick_link' => 1, 'is_fallback' => 1, 'sort_order' => 20],
+        ['id' => 0, 'title' => 'Online MCQs Test', 'description' => 'Practise multiple-choice questions with instant results.', 'url' => 'class-9-and-10-online-mcqs-prepation-test', 'icon' => 'fas fa-check-circle', 'keywords' => 'mcqs, quiz, online test, objective questions, practice', 'synonyms' => 'multiple choice questions, objective test, mock quiz', 'is_quick_link' => 1, 'is_fallback' => 1, 'sort_order' => 20],
         ['id' => 0, 'title' => 'Math & Class Notes', 'description' => 'Browse class notes and study material by subject.', 'url' => 'class-notes', 'icon' => 'fas fa-square-root-alt', 'keywords' => 'math notes, maths notes, study notes, class notes, physics notes, chemistry notes', 'synonyms' => 'mathematics notes, study material, revision notes', 'is_quick_link' => 1, 'is_fallback' => 1, 'sort_order' => 30],
         ['id' => 0, 'title' => 'Board Exam Test Series', 'description' => 'Prepare with chapter-wise tests and past-paper practice.', 'url' => 'class-9-10-11-12-test-series-for-board-exams', 'icon' => 'fas fa-clipboard-list', 'keywords' => 'past papers, test series, board exam, exam preparation', 'synonyms' => 'old papers, mock exams, practice papers', 'is_quick_link' => 1, 'is_fallback' => 1, 'sort_order' => 40],
         ['id' => 0, 'title' => 'Host a Live Quiz', 'description' => 'Create an interactive quiz room for your class.', 'url' => 'online-quiz-hosting', 'icon' => 'fas fa-broadcast-tower', 'keywords' => 'host quiz, live quiz, classroom game, quiz room', 'synonyms' => 'create live test, teacher quiz', 'is_quick_link' => 1, 'is_fallback' => 0, 'sort_order' => 50],
@@ -172,6 +172,17 @@ function homeSearchRank(array $items, string $query, int $limit = 6): array
 function homeSearchPublicItem(array $item): array
 {
     $url = (string) ($item['url'] ?? '');
+    // Normalize stored legacy public destinations without changing search data.
+    $parts = explode('?', $url, 2);
+    $aliases = [
+        'online-mcqs-test-for-9th-and-10th-board-exams' => 'class-9-and-10-online-mcqs-prepation-test',
+        'Class-9-and-10-Online-Question-Paper-generator' => 'class-9th-and-10th-online-question-paper-generator',
+        'Class-11-and-12-Online-Question-Paper-generator' => 'class-11-and-12-online-question-paper-generator',
+    ];
+    $path = ltrim($parts[0], '/');
+    if (isset($aliases[$path])) {
+        $url = '/' . $aliases[$path] . (isset($parts[1]) ? '?' . $parts[1] : '');
+    }
     if ($url === '' || str_starts_with($url, '//') || preg_match('/^[a-z][a-z0-9+.-]*:/i', $url) || !preg_match('~^/?[A-Za-z0-9][A-Za-z0-9_./?=&%+#-]*$~', $url)) {
         $url = '#';
     }

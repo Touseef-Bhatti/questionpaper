@@ -3,11 +3,38 @@ require_once __DIR__ . '/../db_connect.php';
 require_once __DIR__ . '/../includes/seo.php';
 
 $noteId = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]) ?: 0;
-if ($noteId < 1) {
+$requestedSlug = trim((string) ($_GET['slug'] ?? ''));
+if ($noteId < 1 && $requestedSlug !== '') {
+    $legacyNote = null;
+    $slugStmt = $conn->prepare("SELECT id, title, description, class, subject, chapter, mime_type, file_size, created_at, status FROM class_notes WHERE status = 'approved' ORDER BY id ASC");
+    if ($slugStmt) {
+        $slugStmt->execute();
+        $slugResult = $slugStmt->get_result();
+        while ($candidate = $slugResult->fetch_assoc()) {
+            $parts = ['class-' . downloadNoteSlug((string)$candidate['class'], '9'), downloadNoteSlug((string)($candidate['subject'] ?? ''), 'general')];
+            if (trim((string)($candidate['chapter'] ?? '')) !== '') $parts[] = downloadNoteSlug((string)$candidate['chapter'], 'chapter');
+            $parts[] = downloadNoteSlug((string)($candidate['title'] ?? ''), 'study-notes');
+            if (implode('-', $parts) === $requestedSlug) {
+                $note = $candidate;
+                break;
+            }
+            if (implode('-', $parts) . '-' . (int) $candidate['id'] === $requestedSlug) {
+                $legacyNote = $candidate;
+            }
+        }
+        $slugStmt->close();
+    }
+    $note = $note ?? $legacyNote;
+}
+
+if ($noteId < 1 && empty($note)) {
     http_response_code(404);
     exit('Note not found.');
 }
 
+if (!empty($note)) {
+    // The clean slug lookup above already found the approved note.
+} else {
 $stmt = $conn->prepare("SELECT id, title, description, class, subject, chapter, mime_type, file_size, created_at, status FROM class_notes WHERE id = ? AND status = 'approved' LIMIT 1");
 if (!$stmt) {
     http_response_code(503);
@@ -17,6 +44,7 @@ $stmt->bind_param('i', $noteId);
 $stmt->execute();
 $note = $stmt->get_result()->fetch_assoc();
 $stmt->close();
+}
 
 if (!$note) {
     http_response_code(404);
@@ -34,7 +62,7 @@ function downloadNotePath(array $note): string {
     $parts = ['class-' . downloadNoteSlug((string)$note['class'], '9'), downloadNoteSlug((string)($note['subject'] ?? ''), 'general')];
     if (trim((string)($note['chapter'] ?? '')) !== '') $parts[] = downloadNoteSlug((string)$note['chapter'], 'chapter');
     $parts[] = downloadNoteSlug((string)($note['title'] ?? ''), 'study-notes');
-    return '/download-notes/' . implode('-', $parts) . '-' . (int)$note['id'];
+    return '/download-notes/' . implode('-', $parts);
 }
 
 $canonicalPath = downloadNotePath($note);
@@ -159,7 +187,7 @@ $faviconBaseUrl = $assetBase;
                 <h2>How to download these notes</h2>
                 <ol class="dn-steps"><li>Select the download button above.</li><li>Your browser will open the available file from its source.</li><li>Save the file to your device for offline revision.</li></ol>
             </section>
-            <a class="dn-note-link" href="<?= htmlspecialchars($assetBase . ltrim('class-' . downloadNoteSlug($class, '9') . '-' . downloadNoteSlug($subject, 'general') . '-' . downloadNoteSlug($title, 'study-notes') . '-' . (int)$note['id'], '/'), ENT_QUOTES, 'UTF-8') ?>">&larr; View the note page and discussion</a>
+            <a class="dn-note-link" href="<?= htmlspecialchars($assetBase . ltrim('class-' . downloadNoteSlug($class, '9') . '-' . downloadNoteSlug($subject, 'general') . '-' . downloadNoteSlug($title, 'study-notes'), '/'), ENT_QUOTES, 'UTF-8') ?>">&larr; View the note page and discussion</a>
         </article>
     </main>
     <?php include dirname(__DIR__) . '/footer.php'; ?>

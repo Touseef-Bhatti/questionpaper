@@ -149,49 +149,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       'description' => 'Join a live MCQ quiz with a room code or host an online quiz for students, schools and academies in Pakistan.',
       'canonical' => alh_seo_absolute_url('/online_quiz_join'),
       'page_type' => 'WebPage',
-      'include_title' => false,
-      'include_description' => false,
       'include_keywords' => false,
-      'include_robots' => false,
-      'include_author' => false,
   ]); ?>
-  <title>Join or Host an Online Live Quiz | Ahmad Learning Hub</title>
-  <meta name="description" content="Join a live MCQ quiz with a room code or host an online quiz for students, schools and academies in Pakistan.">
-  <meta name="keywords" content="join online quiz with room code, host live quiz online, online MCQ quiz Pakistan, classroom quiz maker, quiz room for students, teacher live quiz host, Punjab Board MCQ quiz">
-  <meta name="author" content="Ahmad Learning Hub">
-  <meta name="robots" content="index, follow">
 
   <!-- Facebook / Open Graph -->
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Join or Host an Online Live Quiz | Ahmad Learning Hub">
-  <meta property="og:description" content="Enter a room code to join a live MCQ quiz, or create and host your own quiz room for students.">
-  <meta property="og:image" content="https://ahmadlearninghub.com.pk/assets/images/quiz-join-og.jpg">
 
   <!-- JSON-LD Structured Data -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebPage",
-        "name": "Join or Host an Online Live Quiz",
-        "description": "Join a live MCQ quiz using a room code or create and host an online quiz room for students.",
-        "publisher": {
-          "@type": "Organization",
-          "name": "Ahmad Learning Hub"
-        }
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": <?= json_encode(array_map(static fn (array $faq): array => [
-            '@type' => 'Question',
-            'name' => $faq['question'],
-            'acceptedAnswer' => ['@type' => 'Answer', 'text' => $faq['answer']],
-        ], $quizFaqs), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) ?>
-      }
-    ]
-  }
-  </script>
 
   <link rel="stylesheet" href="<?= ($assetBase ?? '') ?>css/main.css">
 <style>

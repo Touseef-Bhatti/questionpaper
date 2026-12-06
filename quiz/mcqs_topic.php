@@ -479,24 +479,11 @@ if (isset($_POST['start_quiz'])) {
         'description' => 'Choose a topic and practise online MCQs with instant feedback for school, college and board exam preparation in Pakistan.',
         'canonical' => alh_seo_absolute_url('/topic-wise-mcqs-test'),
         'page_type' => 'CollectionPage',
-        'include_title' => false,
-        'include_description' => false,
         'include_keywords' => false,
-        'include_robots' => false,
-        'include_author' => false,
     ]); ?>
-    <title>Free Online MCQs Test Preparation for All Competitive Exams | Ahmad Learning Hub</title>
     <!-- SEO & AI Optimization Meta Tags -->
-    <meta name="description" content="Ahmad Learning Hub is a free online test preparation website. It offers practice tests, MCQs, and resources for competitive exams, job tests, and interviews.">
-    <meta name="keywords" content="topic wise MCQs, AI question finder, Ahmad Learning Hub search, board exam topics, science MCQs 2026, chemistry MCQs by topic, physics MCQs by topic">
-    <meta name="author" content="Ahmad Learning Hub">
     
     <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://ahmadlearninghub.com.pk/topic-wise-mcqs-test">
-    <meta property="og:title" content="AI-Powered MCQ Search by Topic | Ahmad Learning Hub">
-    <meta property="og:description" content="Type any educational topic and let our AI find or generate the best MCQs for your exam practice.">
-    <meta property="og:image" content="https://ahmadlearninghub.com.pk/assets/images/topic-search-og.jpg">
 
     <!-- JSON-LD Structured Data for Search Function -->
     <script type="application/ld+json">
@@ -532,17 +519,17 @@ if (isset($_POST['start_quiz'])) {
         $backText = ($source === 'host') ? '← Back to Host Quiz' : '← Back to Quiz Setup';
         ?>
         <div class="top-nav">
-            <a href="javascript:void(0)" onclick="ignoreModeAndNavigate('online-mcqs-test-for-9th-and-10th-board-exams')" class="back-btn">
+            <a href="javascript:void(0)" onclick="ignoreModeAndNavigate('class-9-and-10-online-mcqs-prepation-test')" class="back-btn">
                 <i class="fas fa-arrow-left"></i> Back to Setup
             </a>
-            <a href="javascript:void(0)" onclick="ignoreModeAndNavigate('online-mcqs-test-for-9th-and-10th-board-exams')" class="school-mode-btn">
+            <a href="javascript:void(0)" onclick="ignoreModeAndNavigate('class-9-and-10-online-mcqs-prepation-test')" class="school-mode-btn">
                 <i class="fas fa-school"></i> School Mode
             </a>
         </div>
         
-       <h2>Search Any Topic & Generate Online MCQs Quiz Instantly</h2>
+       <h1>Create a Topic-Wise MCQs Quiz</h1>
 <p class="desc">
-    Create AI-powered MCQs quizzes by searching any topic. Prepare tests like SAT, GRE, GCSE, A-Level, MDCAT, ECAT, and NTS.
+    Search a topic and choose what you want to practise. Review AI-generated answers against your course material.
 </p>
 
         <?php if (isset($error)): ?>
@@ -829,55 +816,11 @@ if (isset($_POST['start_quiz'])) {
         <br><br>
         <br><br><br>
         <article class="seo-article-section">
-    <h2 class="seo-section-title">AI-Powered Online MCQs Quiz Generator for Global Exams & Subjects</h2>
-    
-    <div class="seo-intro-text">
-        <p>
-            <strong>Ahmad Learning Hub</strong> is a smart AI-based online MCQs quiz platform where students can search any topic and instantly generate quizzes. Whether you're preparing for school exams, competitive tests, or international exams like SAT, GRE, GCSE, A-Levels, or IELTS, our AI creates topic-based MCQs quizzes tailored to your needs.
-        </p>
-    </div>
-    
-    <div class="seo-grid">
-        
-        <div class="seo-card">
-            <div class="seo-icon"><i class="fas fa-search"></i></div>
-            <h3 class="seo-card-title">Search Any Topic – Instant Quiz</h3>
-            <p class="seo-card-text">
-                Enter any topic like algebra, biology, programming, physics, or English grammar, and our AI will automatically generate related topics and create an online MCQs quiz instantly. Perfect for quick practice and concept revision.
-            </p>
-        </div>
-        
-        <div class="seo-card">
-            <div class="seo-icon"><i class="fas fa-robot"></i></div>
-            <h3 class="seo-card-title">AI-Generated Topic Practice</h3>
-            <p class="seo-card-text">
-                Generate practice MCQs for topics in Math, Physics, Chemistry, Biology, Computer Science, General Knowledge, and other subjects. Review each answer carefully and confirm important facts with your textbook or teacher.
-            </p>
-        </div>
-        
-        <div class="seo-card">
-            <div class="seo-icon"><i class="fas fa-globe"></i></div>
-            <h3 class="seo-card-title">Flexible Topic Revision</h3>
-            <p class="seo-card-text">
-                Use the topic generator for self-testing, classroom revision, and general concept practice. It is not an official resource for any examination board or testing organization.
-            </p>
-        </div>
-        
-        <div class="seo-card">
-            <div class="seo-icon"><i class="fas fa-chart-line"></i></div>
-            <h3 class="seo-card-title">Practice, Test & Improve</h3>
-            <p class="seo-card-text">
-                Repeat quizzes to identify weak topics and compare your answers with reliable course material. Free-plan limits may apply to generated topics.
-            </p>
-        </div>
-        
-    </div>
-    
-    <div class="seo-footer">
-        <p>
-            Search for a topic, choose the suggested areas you want to practise, and create a focused MCQ quiz. AI-generated questions can contain mistakes, so use them as revision support rather than an official answer source.
-        </p>
-    </div>
+    <h2 class="seo-section-title">Create a quiz from a topic</h2>
+    <p>Enter a specific topic, such as quadratic equations or cell structure. Choose relevant suggestions and start an MCQ quiz for focused revision.</p>
+    <h3>Check what you learn</h3>
+    <p>AI-generated questions and answers can contain mistakes. Compare unfamiliar facts with your course material, and ask a teacher about answers you cannot verify. Topic quizzes are practice tools and are not endorsed by an exam board.</p>
+    <p>For textbook-based revision, use the <a href="/class-9-and-10-online-mcqs-prepation-test">class and chapter MCQs selector</a>. Generation limits depend on your plan.</p>
 </article>
 </div>
 </div>

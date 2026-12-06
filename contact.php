@@ -18,15 +18,8 @@ if (session_status() === PHP_SESSION_NONE) session_start();
         'description' => 'Contact Ahmad Learning Hub for support with question paper generation, MCQs practice, notes, accounts, subscriptions and live quiz tools.',
         'canonical' => alh_seo_absolute_url('/contact'),
         'page_type' => 'ContactPage',
-        'include_title' => false,
-        'include_description' => false,
         'include_keywords' => false,
-        'include_robots' => false,
-        'include_author' => false,
     ]); ?>
-    <meta name="description" content="Contact Ahmad Learning Hub for support with question paper generation, MCQs practice, notes, accounts, subscriptions and live quiz tools.">
-    <meta name="keywords" content="contact Ahmad Learning Hub, Online question paper generator, 9 th class, 10th class question paper generator, chapter wise question paper generator, online MCQs test, online quiz hosting, question paper generating, M Arshad Bhatti">
-    <title>Contact Ahmad Learning Hub | Pakistan Education Support</title>
     <link rel="stylesheet" href="css/main.css">
     <link rel="stylesheet" href="css/contact.css">
 </head>

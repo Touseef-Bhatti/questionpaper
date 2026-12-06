@@ -46,6 +46,8 @@ Options -Indexes
     RewriteBase /
     Options -MultiViews
 
+    # Always serve current database-backed URLs instead of the stale XML snapshot.
+    RewriteRule ^sitemap\.xml$ generate_sitemap.php [NC,L]
     # Dynamic sitemap containing approved note pages and their download pages.
     RewriteRule ^sitemap-notes\.xml$ siteMapForNotes.php [QSA,NC,L]
 
@@ -102,6 +104,24 @@ Options -Indexes
     RewriteCond %{HTTP_HOST} ^www\.ahmadlearninghub\.com\.pk$ [NC]
     RewriteRule ^ https://ahmadlearninghub.com.pk%{REQUEST_URI} [R=301,L,NE]
 
+    # Normalize public GET/HEAD page paths before extensionless PHP routing.
+    # Actual directories and private application routes keep their own rules.
+    RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_URI} !^/(?:admin|auth|payment|email|oauth|api)(?:/|$) [NC]
+    RewriteRule ^(.+?)/+$ /$1 [R=301,L]
+
+    RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+    RewriteCond %{THE_REQUEST} \s/+(?:about|contact|privacy-policy|terms-and-conditions)\.php(?:[?\s]) [NC]
+    RewriteRule ^(about|contact|privacy-policy|terms-and-conditions)\.php$ /$1 [R=301,L]
+    RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+    RewriteRule ^Class-9-and-10-Online-Question-Paper-generator$ /class-9th-and-10th-online-question-paper-generator [R=301,L]
+    RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+    RewriteCond %{THE_REQUEST} \s/+notes/Mcqs/index\.php(?:[?\s]) [NC]
+    RewriteRule ^notes/Mcqs/index\.php$ /class-9-10-11-12-mcqs-for-board-exams [R=301,L]
+    RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+    RewriteRule ^online-mcqs-test-for-9th-and-10th-board-exams$ /class-9-and-10-online-mcqs-prepation-test [R=301,L]
+
     # Collapse legacy root-file and extensionless URLs onto their public
     # landing pages. These endpoints otherwise create duplicate candidates
     # even when the page contains a canonical tag.
@@ -111,8 +131,9 @@ Options -Indexes
     RewriteRule ^index/?$ / [R=301,L,NE,QSD]
     RewriteCond %{THE_REQUEST} \s/+home(?:[?\s]) [NC]
     RewriteRule ^home/?$ /online-question-paper-generator [R=301,L,NE,QSD]
+    RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
     RewriteCond %{THE_REQUEST} \s/+reviews\.php(?:[?\s]) [NC]
-    RewriteRule ^reviews\.php$ /reviews [R=301,L,NE,QSD]
+    RewriteRule ^reviews\.php$ /reviews [R=301,L,NE]
     RewriteCond %{THE_REQUEST} \s/+select_class(?:\.php)?(?:[?\s]) [NC]
     RewriteRule ^select_class(?:\.php)?$ /class-9th-and-10th-online-question-paper-generator [R=301,L,NE,QSD]
     RewriteCond %{THE_REQUEST} \s/+select_book(?:\.php)?(?:[?\s]) [NC]
@@ -174,7 +195,7 @@ Options -Indexes
     RewriteRule ^topic-wise-mcqs-test/?$ quiz/mcqs_topic.php [NC,L]
 
     # Public live quiz hosting landing page. Keep the old slug as a single-hop 301.
-    RewriteCond %{THE_REQUEST} \s/+quiz-host-index(?:\.php)?(?:[\s?/]|\s) [NC]
+    RewriteCond %{THE_REQUEST} \s/+(?:quiz/)?quiz-host-index(?:\.php)?(?:[\s?/]|\s) [NC]
     RewriteRule ^(?:quiz/)?quiz-host-index(?:\.php)?$ /online-quiz-hosting [R=301,L]
     RewriteRule ^online-quiz-hosting/?$ quiz/quiz-host-index.php [NC,L]
 
@@ -213,8 +234,9 @@ Options -Indexes
     RewriteRule ^class-([0-9]+)-([a-zA-Z0-9-]+)-notes/([a-zA-Z0-9-]+)/?$ uploadingNotesForClasses/index.php?class=$1&subject_slug=$2&chapter_slug=$3 [QSA,NC,L]
     RewriteRule ^class-([0-9]+)-([a-zA-Z0-9-]+)-notes/?$ uploadingNotesForClasses/index.php?class=$1&subject_slug=$2 [QSA,NC,L]
     RewriteRule ^class-([0-9]+)-notes/?$ uploadingNotesForClasses/index.php?class=$1 [QSA,NC,L]
-    RewriteRule ^class-([0-9]+)-([^/]+)-(.+)-([0-9]+)/?$ uploadingNotesForClasses/view_note.php?id=$4&seo=1 [QSA,NC,L]
-    RewriteRule ^download-notes/(.+)-([0-9]+)/?$ uploadingNotesForClasses/download_note_landing.php?id=$2 [QSA,NC,L]
+    # Resolve the whole slug before trying a legacy numeric ID: exercise
+    # titles can themselves end in numbers (for example ex12-1).
+    RewriteRule ^download-notes/(.+)/?$ uploadingNotesForClasses/download_note_landing.php?slug=$1 [QSA,NC,L]
 
     RewriteRule ^class-notes/view/([0-9]+)/?$ uploadingNotesForClasses/view_note.php?id=$1 [QSA,NC,L]
     RewriteRule ^class-notes/class-([0-9]+)-([^/]+)-(.+)-([0-9]+)/?$ uploadingNotesForClasses/view_note.php?id=$4&seo=1 [QSA,NC,L]
@@ -347,6 +369,9 @@ Options -Indexes
 
     # Matches /class-9-Physics-Chapter-1-Test (Custom Chapters)
     RewriteRule ^class-?([0-9]+)-([a-zA-Z0-9-]+)-Chapter-([0-9-]+)-Test/?$ examPreparation/take_test.php?class_id=$1&book_name=$2&chapter_ids=$3&custom=1 [QSA,NC,L]
+
+    # Catch-all note slugs come after every named MCQ and exam route.
+    RewriteRule ^class-([0-9]+)-(.+)/?$ uploadingNotesForClasses/view_note.php?slug_class=$1&slug_tail=$2&seo=1 [QSA,NC,L]
 
     # 4. Hide .php extensions for a cleaner URL structure (General Root Files)
     RewriteCond %{REQUEST_FILENAME} !-d

@@ -221,63 +221,12 @@ function alh_mcqs_seo_content(string $className = 'Class 9, 10, 11 and 12', stri
     $chapterText = $e($chapterName);
     ?>
     <article class="alh-mcq-section alh-seo-content">
-        <h2><?= $classText ?> <?= $subjectText ?> MCQ Preparation<?= $chapterName !== '' ? ': ' . $chapterText : '' ?></h2>
-        <p>
-            This page supports <strong><?= $e($class['stage']) ?></strong> practice in <strong><?= $subjectText ?></strong>.
-            At this stage, the main purpose is <?= $e($class['purpose']) ?>. The questions available here should be
-            used with the current textbook and the instructions issued by the learner's school or examination board.
-        </p>
-
-        <h3>What <?= $subjectText ?> MCQs can test</h3>
-        <p>
-            In <?= $subjectText ?>, objective questions commonly draw on <?= $e($subject['question_sources']) ?>.
-            A useful answer is based on the exact wording and concept, not simply on recognising a familiar option.
-            For this subject, learners should <?= $e($subject['method']) ?>.
-        </p>
-
-        <h3><?= $e($chapter['heading']) ?></h3>
-        <p><?= $e($chapter['focus']) ?></p>
-        <p><?= $e($chapter['activity']) ?></p>
-
-        <h3>Common mistakes for <?= $classText ?> learners</h3>
-        <p>
-            In this subject, frequent errors include <?= $e($subject['common_errors']) ?>.
-            <?= $e($class['check']) ?> When the page marks an answer as incorrect, the next step should be to identify
-            the mistaken idea and verify it, rather than memorising the displayed answer letter.
-        </p>
-
-        <h3>A practical revision routine</h3>
-        <p>
-            <?= $e($class['routine']) ?> Before attempting the MCQs, review <?= $e($subject['review']) ?>.
-            Complete a manageable set without notes, check the result, and divide errors into missing knowledge,
-            misunderstood concepts and careless reading. Revise the appropriate section before repeating the chapter.
-        </p>
-
-        <?php if ($chapterName !== ''): ?>
-            <h3>How to review <?= $chapterText ?> after the quiz</h3>
-            <p>
-                List the questions you missed from <strong><?= $chapterText ?></strong> and write the textbook heading
-                connected with each one. Explain the correct idea in your own words, then return later and answer a
-                fresh set. This gives the chapter page a clear purpose: finding specific weaknesses in
-                <?= $subjectText ?> rather than only collecting a score.
-            </p>
-        <?php else: ?>
-            <h3>Choosing the next <?= $subjectText ?> chapter</h3>
-            <p>
-                Start with a chapter recently completed in class or one that caused difficulty in homework. The
-                chapter cards show the material currently available in the database. Work through the chapters in
-                the order that matches your course instead of assuming that every listed unit belongs to the latest
-                syllabus for every board.
-            </p>
-        <?php endif; ?>
-
-        <h3>Accuracy and responsible use</h3>
-        <p>
-            Explanations are provided where they exist in the question bank, but educational databases can contain
-            incomplete or mistaken material. Confirm disputed answers with an authoritative textbook or teacher.
-            Ahmad Learning Hub provides a practice resource and does not claim that a question will appear in an
-            examination or that every available item represents an official board question.
-        </p>
+        <h2>Review <?= $classText ?> <?= $subjectText ?><?= $chapterName !== '' ? ': ' . $chapterText : '' ?></h2>
+        <p>Attempt the available questions before checking the answers. Read explanations where provided, then revisit the textbook section behind each mistake.</p>
+        <h3>What to check in <?= $subjectText ?></h3>
+        <p>Watch for <?= $e($subject['common_errors']) ?>. Before another attempt, review <?= $e($subject['review']) ?>.</p>
+        <p><?= $chapterName !== '' ? 'Use this chapter to identify specific gaps before moving on.' : 'Choose a chapter from the list that matches your current course.' ?> Confirm disputed answers with your teacher or textbook.</p>
+        <p>These are practice questions, not predictions or official board papers. Coverage follows the available question bank.</p>
     </article>
     <?php
 }

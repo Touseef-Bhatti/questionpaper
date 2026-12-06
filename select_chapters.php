@@ -252,36 +252,14 @@ if (!empty($preSelectedChapters)) {
 $seo_title = $questionPaperSeo['title'];
 $seo_description = $questionPaperSeo['description'];
 ?>
-<meta name="description" content="<?= htmlspecialchars($seo_description) ?>">
-
-
-<meta name="keywords" content="<?= htmlspecialchars($questionPaperSeo['keywords']) ?>">
-
-
-
-<title><?= htmlspecialchars($seo_title) ?></title>
-
-<!-- Schema.org Markup for SEO -->
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  "name": "<?= htmlspecialchars($classId) ?>th Class <?= htmlspecialchars($book_name) ?> Paper Generator",
-  "operatingSystem": "Web",
-  "applicationCategory": "EducationalApplication",
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "PKR"
-  },
-  "description": "Generate professional <?= htmlspecialchars($book_name) ?> question papers for <?= htmlspecialchars($classId) ?>th class based on Punjab Board (BISE) patterns. Includes chapter-wise MCQs, short and long questions.",
-  "aggregateRating": {
-    "@type": "AggregateRating",
-    "ratingValue": "4.9",
-    "ratingCount": "1250"
-  }
-}
-</script>
+<?php
+require_once __DIR__ . '/includes/seo.php';
+alh_render_seo_head([
+    'title' => $seo_title,
+    'description' => $seo_description,
+    'page_type' => 'WebPage',
+]);
+?>
 
 
   

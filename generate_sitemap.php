@@ -2,23 +2,12 @@
 ob_start();
 require_once 'db_connect.php';
 require_once __DIR__ . '/config/env.php';
+require_once __DIR__ . '/notes/Mcqs/helpers.php';
+require_once __DIR__ . '/includes/seo.php';
 ob_end_clean();
 
 header('Content-Type: application/xml; charset=UTF-8');
-$configuredBaseUrl = trim((string) EnvLoader::get('PUBLIC_SITE_URL', EnvLoader::get('BASE_URL', '')));
-$baseParts = $configuredBaseUrl !== '' ? parse_url($configuredBaseUrl) : false;
-$baseHost = is_array($baseParts) ? strtolower((string) ($baseParts['host'] ?? '')) : '';
-$baseUrl = 'https://ahmadlearninghub.com.pk';
-if (is_array($baseParts)
-    && strtolower((string) ($baseParts['scheme'] ?? '')) === 'https'
-    && $baseHost !== ''
-    && !preg_match('/(?:^|\.)(?:localhost|local)$/i', $baseHost)
-    && !array_key_exists('user', $baseParts)
-    && !array_key_exists('pass', $baseParts)
-    && !array_key_exists('query', $baseParts)
-    && !array_key_exists('fragment', $baseParts)) {
-    $baseUrl = rtrim($configuredBaseUrl, '/');
-}
+$baseUrl = alh_seo_public_origin();
 $today = date('Y-m-d');
 $urls = [];
 
@@ -168,10 +157,10 @@ addUrl($urls, $baseUrl, '/class-notes', 'weekly', '0.9', $today);
 $classNotesQuery = querySitemap($conn, "SELECT DISTINCT n.class, n.subject, n.chapter, ch.chapter_no
     FROM class_notes n
     LEFT JOIN chapter ch
-      ON ch.class_id = n.class
+      ON ch.class_id = CAST(n.class AS CHAR)
       AND ch.book_name COLLATE utf8mb4_general_ci = n.subject COLLATE utf8mb4_general_ci
       AND ch.chapter_name COLLATE utf8mb4_general_ci = n.chapter COLLATE utf8mb4_general_ci
-    WHERE n.status = 'approved' AND n.class IS NOT NULL AND n.class <> ''
+    WHERE n.status = 'approved' AND n.drive_status = 'available' AND n.class IS NOT NULL AND n.class <> ''
       AND n.subject IS NOT NULL AND n.subject <> ''
     ORDER BY n.class ASC, n.subject ASC, ch.chapter_no ASC, n.chapter ASC", 'class notes');
 while ($classNoteRoute = $classNotesQuery->fetch_assoc()) {
@@ -183,9 +172,12 @@ while ($classNoteRoute = $classNotesQuery->fetch_assoc()) {
             continue;
         }
         $subjectPath = '/class-' . rawurlencode($noteClass) . '-' . $noteSubject . '-notes';
+        addUrl($urls, $baseUrl, '/class-' . rawurlencode($noteClass) . '-notes', 'weekly', '0.8', $today);
         addUrl($urls, $baseUrl, $subjectPath, 'weekly', '0.8', $today);
-        if ($noteChapter !== '' || $noteChapterNumber > 0) {
-            $chapterPath = $noteChapterNumber > 0 ? 'chapter-' . $noteChapterNumber : $noteChapter;
+        // Unresolved chapter labels redirect to the subject listing; do not
+        // advertise them as independent canonical pages.
+        if ($noteChapterNumber > 0) {
+            $chapterPath = 'chapter-' . $noteChapterNumber;
             addUrl($urls, $baseUrl, $subjectPath . '/' . $chapterPath, 'weekly', '0.7', $today);
         }
 }
@@ -273,13 +265,22 @@ while ($chapterRow = $chapterQuery->fetch_assoc()) {
         if (!in_array($classId, [9, 10, 11, 12], true) || $bookName === '' || $chapterName === '') {
             continue;
         }
-        // Clean chapterName to avoid redundancy in slug
-        $cleanedChapterName = $chapterName;
-        // Remove "Chapter X" or "Xth Chapter" patterns
-        $cleanedChapterName = preg_replace('/(?:Chapter\s*)?' . preg_quote((string)$chapterNo, '/') . '(?:st|nd|rd|th)?\s*[-–]?\s*/i', '', $cleanedChapterName, 1);
-        $cleanedChapterName = trim($cleanedChapterName, ' -');
-        $chapterPart = $chapterNo > 0 ? 'chapter-' . $chapterNo . '-' . $cleanedChapterName : $cleanedChapterName;
-        addUrl($urls, $baseUrl, '/class-' . $classId . '-' . toSlug($bookName) . '-' . toSlug($chapterPart) . '-mcqs-with-explanations', 'weekly', '0.7', $today);
+        // Share the exact URL builder used by the page's canonical and links.
+        addUrl($urls, $baseUrl, alh_mcqs_chapter_url($classId, $bookName, $chapterRow), 'weekly', '0.7', $today);
+}
+
+// The separate board sitemap owns only the URLs actually published in it.
+// Keep newly added pages in the main sitemap until that snapshot is refreshed,
+// so splitting the files never silently removes future pages from discovery.
+$boardSitemap = @simplexml_load_file(__DIR__ . '/BoardExamPreparation.xml', SimpleXMLElement::class, LIBXML_NONET);
+if ($boardSitemap === false || $boardSitemap->getName() !== 'urlset') {
+    failSitemap('board sitemap', 'BoardExamPreparation.xml is missing or invalid.');
+}
+foreach ($boardSitemap->url as $boardEntry) {
+    $boardPath = parse_url((string) $boardEntry->loc, PHP_URL_PATH);
+    if (is_string($boardPath) && $boardPath !== '') {
+        unset($urls[$baseUrl . $boardPath]);
+    }
 }
 
 ksort($urls, SORT_NATURAL | SORT_FLAG_CASE);

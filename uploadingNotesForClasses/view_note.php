@@ -1,6 +1,8 @@
 <?php
 include '../db_connect.php';
 require_once __DIR__ . '/../services/GoogleDriveService.php';
+require_once __DIR__ . '/../includes/seo.php';
+require_once __DIR__ . '/../includes/public_not_found.php';
 
 $driveStatusColumnCheck = $conn->query("SHOW COLUMNS FROM class_notes LIKE 'drive_status'");
 if (!$driveStatusColumnCheck || $driveStatusColumnCheck->num_rows === 0) {
@@ -25,14 +27,14 @@ function vnSlugify($text) {
 function vnNoteUrl($assetBase, $note) {
     $subjectSlug = vnSlugify($note['subject'] ?? 'general');
     $titleSlug = vnSlugify($note['title'] ?? 'study-notes');
-    return ($assetBase ?? '') . 'class-' . rawurlencode((string)$note['class']) . '-' . $subjectSlug . '-' . $titleSlug . '-' . (int)$note['id'];
+    return ($assetBase ?? '') . 'class-' . rawurlencode((string)$note['class']) . '-' . $subjectSlug . '-' . $titleSlug;
 }
 
 function vnDownloadNoteUrl($assetBase, $note) {
     $parts = ['class-' . (string)($note['class'] ?? '9'), vnSlugify($note['subject'] ?? 'general')];
     if (trim((string)($note['chapter'] ?? '')) !== '') $parts[] = vnSlugify($note['chapter']);
     $parts[] = vnSlugify($note['title'] ?? 'study-notes');
-    return ($assetBase ?? '') . 'download-notes/' . implode('-', $parts) . '-' . (int)$note['id'];
+    return ($assetBase ?? '') . 'download-notes/' . implode('-', $parts);
 }
 
 function vnEnsureEngagementTables($conn) {
@@ -113,25 +115,51 @@ function vnSendReplyEmail($conn, $parentCommentId, $replyText, $replyUserName, $
 vnEnsureEngagementTables($conn);
 
 $noteId = isset($_GET['id']) ? intval($_GET['id']) : 0;
+$note = null;
+
+if ($noteId <= 0 && isset($_GET['slug_class'], $_GET['slug_tail'])) {
+    $legacyNote = null;
+    $slugClass = (string) $_GET['slug_class'];
+    $slugTail = (string) $_GET['slug_tail'];
+    $slugStmt = $conn->prepare("SELECT * FROM class_notes WHERE class = ? AND status = 'approved' ORDER BY id ASC");
+    if ($slugStmt) {
+        $slugStmt->bind_param('s', $slugClass);
+        $slugStmt->execute();
+        $slugResult = $slugStmt->get_result();
+        while ($candidate = $slugResult->fetch_assoc()) {
+            $candidateTail = vnSlugify($candidate['subject'] ?? 'general') . '-' . vnSlugify($candidate['title'] ?? 'study-notes');
+            if ($candidateTail === $slugTail) {
+                $note = $candidate;
+                break;
+            }
+            if ($candidateTail . '-' . (int) $candidate['id'] === $slugTail) {
+                $legacyNote = $candidate;
+            }
+        }
+        $slugStmt->close();
+    }
+    $note = $note ?? $legacyNote;
+    if ($note) {
+        $noteId = (int) $note['id'];
+    }
+}
 
 if ($noteId <= 0) {
-    http_response_code(404);
-    header('Location: ' . ($assetBase ?? '/') . 'class-notes');
-    exit;
+    alh_public_not_found('This study note could not be found.');
 }
 
 // Fetch approved note
-$stmt = $conn->prepare("SELECT * FROM class_notes WHERE id = ? AND status = 'approved'");
-$stmt->bind_param('i', $noteId);
-$stmt->execute();
-$result = $stmt->get_result();
-$note = $result->fetch_assoc();
-$stmt->close();
+if (!$note) {
+    $stmt = $conn->prepare("SELECT * FROM class_notes WHERE id = ? AND status = 'approved'");
+    $stmt->bind_param('i', $noteId);
+    $stmt->execute();
+    $result = $stmt->get_result();
+    $note = $result->fetch_assoc();
+    $stmt->close();
+}
 
 if (!$note) {
-    http_response_code(404);
-    header('Location: ' . ($assetBase ?? '/') . 'class-notes');
-    exit;
+    alh_public_not_found('This study note could not be found.');
 }
 
 $publicNotePath = '/' . ltrim(vnNoteUrl('', $note), '/');
@@ -167,9 +195,7 @@ if (($note['drive_status'] ?? 'available') === 'missing' || !empty($note['drive_
                 $markMissing->close();
             }
 
-            http_response_code(404);
-            header('Location: ' . ($assetBase ?? '/') . 'class-notes');
-            exit;
+            alh_public_not_found('This study note is no longer available. Please browse the other class notes.');
         }
     } catch (Throwable $e) {
         // Do not delete valid metadata because of a transient Drive/API outage.
@@ -194,7 +220,7 @@ if (empty($_SESSION['note_csrf_token'])) {
 $noteCsrfToken = $_SESSION['note_csrf_token'];
 
 $protocol = isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? "https" : "http";
-$siteUrl = $protocol . "://" . $_SERVER['HTTP_HOST'];
+$siteUrl = alh_seo_site_url();
 $canonicalPath = vnNoteUrl($assetBase ?? '', $note);
 $canonicalUrl = $siteUrl . '/' . ltrim($canonicalPath, '/');
 $currentUrl = $siteUrl . $_SERVER['REQUEST_URI'];

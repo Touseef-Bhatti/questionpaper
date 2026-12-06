@@ -163,7 +163,7 @@ if ($requestPath !== '' && (rtrim('/' . ltrim($requestPath, '/'), '/') !== rtrim
         <?php
         // Online MCQs Test Card
         $isInter = preg_match('/11|12|inter|higher/i', $className);
-        $mcqsRoute = $isInter ? 'class-11-and-12-online-mcqs-prepation-test' : 'online-mcqs-test-for-9th-and-10th-board-exams';
+        $mcqsRoute = $isInter ? 'class-11-and-12-online-mcqs-prepation-test' : 'class-9-and-10-online-mcqs-prepation-test';
         $mcqsUrl = "{$assetBase}{$mcqsRoute}?class_id={$classId}&book_id={$bookId}";
         ?>
         <br><br>

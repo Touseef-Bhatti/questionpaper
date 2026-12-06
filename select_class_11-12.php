@@ -37,21 +37,11 @@ if (isset($_SESSION['user_id'])) {
         'description' => 'Create Class 11 and 12 Punjab Board papers online with MCQs, short and long questions. Choose chapters for printable intermediate exam preparation in Pakistan.',
         'canonical' => alh_seo_absolute_url('/class-11-and-12-online-question-paper-generator'),
         'page_type' => 'CollectionPage',
-        'include_title' => false,
-        'include_description' => false,
         'include_keywords' => false,
-        'include_robots' => false,
-        'include_author' => false,
     ]); ?>
-
-<meta name="description" content="Create Class 11 and 12 Punjab Board papers online with MCQs, short and long questions. Choose chapters for printable intermediate exam preparation in Pakistan.">
-
-<meta name="keywords" content="Online question paper generator, 11th class Question paper generator, 12th class Question paper generator, Punjab Board question papers,Chapter Wise Question Paper ,MCQs Paper generator for class 11 and 12, online test maker, online paper Software ,Question paper generatr Tool , Board Pattern Question Paper, Intermediate Exam ,Board Exam paper generator ,Online paper generator , Custom Paper generator , Online Exam ,Board Pattern Paper generator,online MCQs test 11th class, 12th class MCQs tests, college exam papers, chapter-wise MCQs, test generator Pakistan">
 
     <link rel="stylesheet" href="css/main.css">
     <link rel="stylesheet" href="css/select_class.css">
-
-    <title>Class 11 &amp; 12 Question Paper Generator | Punjab Board</title>
 </head>
 
 <body>
@@ -68,13 +58,8 @@ if (isset($_SESSION['user_id'])) {
     
     <div class="description-section">
         <div class="info-banner">
-            <h2>📘 Welcome to Ahmad Learning Hub – Online Question Paper Generator For Teachers</h2>
-            <p>
-              Generate 11th and 12th class Online question papers based on Punjab Board exam patterns. 
-              Create Chapter Wise Exam Question Papers For class 11 and 12, Board Pattern Question Papers For All types Of Exam.
-
-Generator MCQs tests, college exams, and practice papers instantly or attempt online quizzes for better preparation.
-            </p>
+            <h2>Build a chapter-wise practice paper</h2>
+            <p>Choose a subject and the chapters you have covered. Create a test with MCQs, short questions and long questions, then review it before printing.</p>
         </div>
         
         <!-- MIDDLE AD BANNER -->
@@ -82,10 +67,7 @@ Generator MCQs tests, college exams, and practice papers instantly or attempt on
     <div class="classes-container">
 
         <h2>📋 Select Your Class to Continue</h2>
-        <p>
-            Choose your class below to start generating <strong>Online question papers Punjab Board Exam Pattern</strong> and 
-            <strong>Custom Online Papers</strong>, and Tests <strong>Generate Chapter Wise Question Paper</strong> for your <strong>Punjab Board exams</strong>.
-        </p>
+        <p>Select your class to see the available subjects and chapters.</p>
         <div class="classes-grid">
             <?php foreach ($classesData as $row) { ?>
                 <div class="class-box" onclick="selectClass(<?= htmlspecialchars($row['class_id']); ?>)">
@@ -103,7 +85,7 @@ Generator MCQs tests, college exams, and practice papers instantly or attempt on
                 <div class="feature-item">
                     <span class="feature-icon">📚</span>
                     <div>
-                        <strong>Updated Syllabus:</strong> Latest <strong>Punjab Board syllabus</strong> for 11th and 12th class.
+                        <strong>Available chapters:</strong> Choose the subjects and chapters listed in the question bank.
                     </div>
                 </div>
                 <div class="feature-item">
@@ -115,7 +97,7 @@ Generator MCQs tests, college exams, and practice papers instantly or attempt on
                 <div class="feature-item">
                     <span class="feature-icon">⚡</span>
                     <div>
-                        <strong>Fast Paper Generation:</strong> Create full chapter-wise Question papers in seconds.
+                        <strong>Fast Paper Generation:</strong> Prepare a chapter test or combine chapters for revision.
                     </div>
                 </div>
                 <div class="feature-item">
@@ -127,20 +109,20 @@ Generator MCQs tests, college exams, and practice papers instantly or attempt on
                 <div class="feature-item">
                     <span class="feature-icon">📱</span>
                     <div>
-                        <strong>Mobile Friendly:</strong> Works perfectly on all smartphones, tablets, and PCs.
+                        <strong>Mobile Friendly:</strong> Use the generator on a phone, tablet or computer.
                     </div>
                 </div>
             </div>
         </div>
     </div>
     
-    <a href="index.php" class="go-back-btn" style="text-decoration: none; display: inline-flex; align-items: center;">⬅ Go Back</a>
+    <a href="/" class="go-back-btn" style="text-decoration: none; display: inline-flex; align-items: center;">⬅ Go Back</a>
 </div>
 <div class="seo-content">
     <h2>11th & 12th Class Paper Generator for Punjab Board</h2>
     <p>
         This platform allows students and teachers in Pakistan to generate Online question papers 
-        for 11th and 12th class according to Punjab Board Exam patterns. You can create chapter-wise Question Paper, MCQs Paper and 
+        for 11th and 12th class for Punjab Board revision. You can create chapter-wise Question Paper, MCQs Paper and
         tests, full-length Question papers, and MCQs quizzes for better exam preparation.
     </p>
 </div>

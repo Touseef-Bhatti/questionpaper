@@ -4,11 +4,12 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 require_once dirname(__DIR__) . '/db_connect.php';
+require_once dirname(__DIR__) . '/includes/seo.php';
 
 $pageTitle = 'Online Quiz Maker & Hosting Platform | Pakistan';
 $metaDescription = 'Create timed online MCQ quizzes for schools, teachers and academies in Pakistan. Share a room code, monitor participation and review results.';
 $metaKeywords = 'online quiz maker Pakistan, classroom quiz maker, live MCQ quiz, online test maker, quiz hosting platform, teacher quiz tool, online exam platform';
-$siteBaseUrl = rtrim(EnvLoader::get('APP_URL', EnvLoader::get('SITE_URL', 'https://ahmadlearninghub.com.pk')), '/');
+$siteBaseUrl = alh_seo_site_url();
 $canonicalUrl = $siteBaseUrl . '/online-quiz-hosting';
 
 $structuredData = [

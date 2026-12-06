@@ -14,23 +14,12 @@ require_once dirname(__DIR__) . '/includes/seo.php';
         'description' => 'Find free Class 9, 10, 11 and 12 notes, textbooks and chapter-wise MCQs for Punjab Board and BISE exam preparation in Pakistan. Study by subject and chapter.',
         'canonical' => alh_seo_absolute_url('/study-material-for-board-exam-preparations'),
         'page_type' => 'CollectionPage',
-        'include_title' => false,
-        'include_description' => false,
         'include_keywords' => false,
-        'include_robots' => false,
-        'include_author' => false,
     ]); ?>
 
     <!-- SEO Meta Tags -->
-    <title>Class 9–12 Notes & Study Material | Pakistan Board</title>
-    <meta name="description" content="Find free Class 9, 10, 11 and 12 notes, textbooks and chapter-wise MCQs for Punjab Board and BISE exam preparation in Pakistan. Study by subject and chapter.">
-    <meta name="keywords" content="Punjab Board notes, class 9 notes, class 10 notes, 9th class study material, 10th class study material, PCTB notes, Punjab Board textbooks, free notes class 9, free notes class 10, MCQs class 9, MCQs class 10, Physics notes 9th, Chemistry notes 10th, Biology notes, Math notes Punjab Board, Computer Science notes, board exam preparation, Ahmad Learning Hub">
-    <meta name="author" content="Ahmad Learning Hub">
 
     <!-- Open Graph -->
-    <meta property="og:title" content="Free Study Materials – Class 9 & 10 Punjab Board | Ahmad Learning Hub">
-    <meta property="og:description" content="Download free notes, read textbooks online, and practice MCQs for all Punjab Board class 9 and 10 subjects.">
-    <meta property="og:type" content="website">
 
     <!-- Canonical -->
 
@@ -39,38 +28,6 @@ require_once dirname(__DIR__) . '/includes/seo.php';
     <link rel="stylesheet" href="<?= $assetBase ?>css/buttons.css">
 
     <!-- FAQ Schema -->
-    <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        "mainEntity": [
-            {
-                "@type": "Question",
-                "name": "Where can I find free notes for class 9 Punjab Board?",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Ahmad Learning Hub provides free, comprehensive notes for all class 9 Punjab Board subjects including Physics, Chemistry, Biology, Mathematics, and Computer Science. All notes follow the official PCTB curriculum."
-                }
-            },
-            {
-                "@type": "Question",
-                "name": "Are Punjab Board class 10 textbooks available online?",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Yes. You can read official Punjab Board class 10 textbooks online for free on Ahmad Learning Hub. The digital textbook reader includes zoom, dark mode, and bookmarking features."
-                }
-            },
-            {
-                "@type": "Question",
-                "name": "How can I practice MCQs for class 9 and 10 board exams?",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Ahmad Learning Hub offers chapter-wise MCQs with instant scoring for all Punjab Board class 9 and 10 subjects. You can filter by subject, chapter, and difficulty level."
-                }
-            }
-        ]
-    }
-    </script>
 </head>
 <body>
     <?php include '../header.php'; ?>
@@ -165,8 +122,8 @@ require_once dirname(__DIR__) . '/includes/seo.php';
         <!-- Quick Class Links -->
         <h2 class="materials-section-title"><i class="fas fa-bolt"></i> Quick Access</h2>
         <div class="quick-links">
-            <a href="<?= $assetBase ?>select_book.php?class_id=9" class="quick-link bypass-user-type"><i class="fas fa-book-open"></i> Class 9 – All Subjects</a>
-            <a href="<?= $assetBase ?>select_book.php?class_id=10" class="quick-link bypass-user-type"><i class="fas fa-book-open"></i> Class 10 – All Subjects</a>
+            <a href="<?= $assetBase ?>class-9-online-question-paper-generator" class="quick-link bypass-user-type"><i class="fas fa-book-open"></i> Class 9 – All Subjects</a>
+            <a href="<?= $assetBase ?>class-10-online-question-paper-generator" class="quick-link bypass-user-type"><i class="fas fa-book-open"></i> Class 10 – All Subjects</a>
             <a href="<?= $assetBase ?>class-9-10-11-12-mcqs-for-board-exams" class="quick-link bypass-user-type"><i class="fas fa-clipboard-check"></i> MCQs Practice – Class 9-12</a>
             <a href="<?= $assetBase ?>topic-wise-mcqs-test" class="quick-link bypass-user-type"><i class="fas fa-brain"></i> Topic-Wise MCQs Test</a>
         </div>
@@ -281,7 +238,7 @@ require_once dirname(__DIR__) . '/includes/seo.php';
         </div>
 
         <div class="go-back-section">
-            <a href="<?= $assetBase ?>index.php" class="go-back-btn"><i class="fas fa-arrow-left"></i> Back to Home</a>
+            <a href="/" class="go-back-btn"><i class="fas fa-arrow-left"></i> Back to Home</a>
         </div>
     </div>
 
@@ -298,7 +255,7 @@ require_once dirname(__DIR__) . '/includes/seo.php';
                 'test-series': '<?= $assetBase ?>class-9-10-11-12-test-series-for-board-exams',
                 'guess-papers': '<?= $assetBase ?>class-notes',
                 'book-mcqs': '<?= $assetBase ?>class-9-10-11-12-mcqs-for-board-exams',
-                'question-paper': '<?= $assetBase ?>select_class.php'
+                'question-paper': '<?= $assetBase ?>class-9th-and-10th-online-question-paper-generator'
             };
             const url = routes[type] || '#';
             if (url !== '#') {

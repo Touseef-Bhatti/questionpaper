@@ -16,14 +16,8 @@ require_once __DIR__ . '/includes/seo.php';
         'description' => 'Read the Ahmad Learning Hub privacy policy covering accounts, cookies, analytics, educational tools, uploads, quizzes and privacy choices.',
         'canonical' => alh_seo_absolute_url('/privacy-policy'),
         'page_type' => 'WebPage',
-        'include_title' => false,
-        'include_description' => false,
         'include_keywords' => false,
-        'include_robots' => false,
-        'include_author' => false,
     ]); ?>
-    <meta name="description" content="Privacy Policy for Ahmad Learning Hub, including account information, cookies, optional analytics, educational tools, and user privacy choices.">
-    <title>Privacy Policy | Ahmad Learning Hub</title>
     <link rel="stylesheet" href="css/main.css">
     <link rel="stylesheet" href="css/legal.css">
 </head>

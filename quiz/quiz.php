@@ -408,7 +408,7 @@ $hasTopics = !empty($topics) || !empty($topic);
 $hasClassBook = ($class_id > 0 && $book_id > 0);
 
 // Determine dynamic setup URL based on class/level
-$setup_url = $assetBase . 'online-mcqs-test-for-9th-and-10th-board-exams';
+$setup_url = $assetBase . 'class-9-and-10-online-mcqs-prepation-test';
 if ($hasTopics) {
     $setup_url = $assetBase . 'topic-wise-mcqs-test';
 } elseif ($class_id == 11 || $class_id == 12) {
@@ -879,15 +879,16 @@ function quizSeoSlug(string $value): string {
 $isClassBookQuiz = $quizOriginType === 'class' && $class_id > 0 && $book_id > 0;
 $bookSlug = quizSeoSlug($book_name);
 $quizSeoPath = 'class-' . $class_id . '-' . $bookSlug . '-mcqs-test-2026';
-$siteBaseUrl = rtrim(EnvLoader::get('APP_URL', EnvLoader::get('SITE_URL', 'https://ahmadlearninghub.com.pk')), '/');
+require_once dirname(__DIR__) . '/includes/seo.php';
+$siteBaseUrl = alh_seo_site_url();
 $canonicalUrl = $isClassBookQuiz
     ? $siteBaseUrl . '/' . $quizSeoPath
     : $siteBaseUrl . strtok($_SERVER['REQUEST_URI'] ?? '/quiz/quiz.php', '?');
 $pageTitle = $isClassBookQuiz
-    ? $class_name . ' ' . $book_name . ' MCQs Test 2026 with Funny Mode'
+    ? $class_name . ' ' . $book_name . ' MCQs Practice Test'
     : $book_name . ' Online MCQs Quiz';
 $pageDescription = $isClassBookQuiz
-    ? 'Take a free ' . $class_name . ' ' . $book_name . ' MCQs test for 2026 with instant answers, explanations, scoring, Funny Mode and meme sound effects for board exam practice.'
+    ? 'Practise ' . $class_name . ' ' . $book_name . ' MCQs online. Check answers, review explanations where available and use your score to plan revision.'
     : 'Take a free online MCQs quiz with instant scoring, answer explanations and optional Funny Mode.';
 $quizSchema = [
     '@context' => 'https://schema.org',
@@ -903,36 +904,6 @@ $quizSchema = [
         '@type' => 'EducationalOrganization',
         'name' => 'Ahmad Learning Hub',
         'url' => $siteBaseUrl
-    ]
-];
-$faqSchema = [
-    '@context' => 'https://schema.org',
-    '@type' => 'FAQPage',
-    'mainEntity' => [
-        [
-            '@type' => 'Question',
-            'name' => 'What is included in this ' . $class_name . ' ' . $book_name . ' MCQs test?',
-            'acceptedAnswer' => [
-                '@type' => 'Answer',
-                'text' => 'The quiz includes multiple-choice questions, instant answer checking, a final score, detailed review and explanations where available.'
-            ]
-        ],
-        [
-            '@type' => 'Question',
-            'name' => 'What does Funny Mode do?',
-            'acceptedAnswer' => [
-                '@type' => 'Answer',
-                'text' => 'Funny Mode adds lighthearted reactions and plays short meme-style sound effects for correct and incorrect answers. It can be switched on or off during the quiz.'
-            ]
-        ],
-        [
-            '@type' => 'Question',
-            'name' => 'Can students in Pakistan use this quiz for board exam preparation?',
-            'acceptedAnswer' => [
-                '@type' => 'Answer',
-                'text' => 'Yes. Students can use the class and book-specific MCQs for revision alongside the textbook and syllabus prescribed by their own board.'
-            ]
-        ]
     ]
 ];
 
@@ -983,9 +954,7 @@ if (is_dir($incorrectDir)) {
     <meta name="twitter:title" content="<?= htmlspecialchars($pageTitle) ?>">
     <meta name="twitter:description" content="<?= htmlspecialchars($pageDescription) ?>">
     <script type="application/ld+json"><?= json_encode($quizSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) ?></script>
-    <?php if ($isClassBookQuiz): ?>
-    <script type="application/ld+json"><?= json_encode($faqSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) ?></script>
-    <?php endif; ?>
+
     <link rel="stylesheet" href="<?= $assetBase ?>css/main.css">
 
 <style>
@@ -2033,7 +2002,7 @@ if (is_dir($incorrectDir)) {
                 <div class="review-modal-message" id="reviewMessage"></div>
             </div>
             <div class="review-modal-actions">
-                <a href="../reviews.php" class="btn-quiz outline" style="text-decoration: none;"><i class="fas fa-comments"></i> All Reviews</a>
+                <a href="../reviews" class="btn-quiz outline" style="text-decoration: none;"><i class="fas fa-comments"></i> All Reviews</a>
                 <button type="button" class="btn-quiz outline" onclick="closeReviewModal()">Skip</button>
                 <button type="button" class="btn-quiz primary" id="submitReviewBtn" onclick="submitReview()">Submit Review</button>
             </div>
@@ -2042,95 +2011,12 @@ if (is_dir($incorrectDir)) {
 
     <?php if ($isClassBookQuiz): ?>
     <article class="quiz-seo-content">
-        <h1><?= htmlspecialchars($class_name) ?> <?= htmlspecialchars($book_name) ?> MCQs Test 2026</h1>
-        <p class="quiz-seo-intro">
-            This free <strong><?= htmlspecialchars($class_name) ?> <?= htmlspecialchars($book_name) ?> MCQs test 2026</strong>
-            gives students a quick way to practise objective questions online, check answers instantly and review mistakes.
-            The quiz is designed for focused revision from the selected class and book, with a timer, progress tracking,
-            final score, answer review, optional explanations and a <strong>Funny Mode with meme sound effects</strong>.
-        </p>
-
-        <h2>Online <?= htmlspecialchars($book_name) ?> MCQs Practice for <?= htmlspecialchars($class_name) ?></h2>
-        <p>
-            Multiple-choice questions can look easy until two options appear almost identical. Regular practice helps
-            students notice definitions, formulas, facts, units, dates, rules and small textbook details that are often
-            tested in objective sections. This <?= htmlspecialchars($class_name) ?> <?= htmlspecialchars($book_name) ?>
-            online quiz turns revision into an active task: choose an answer, receive immediate feedback and continue
-            through a fresh set of questions. Instead of only reading solved MCQs, students make a decision and learn
-            from the result. That process is useful for school tests, monthly assessments, pre-board preparation and
-            final examinations in 2026.
-        </p>
-        <p>
-            Students can start with a short quiz when revising one topic or attempt a larger set after completing the
-            book. The progress bar shows how much of the test remains, while the timer provides a simple picture of
-            answering speed. At the end, the result screen separates correct and incorrect responses and provides a
-            detailed review. Repeating the quiz can expose weak concepts and improve accuracy without requiring a new
-            worksheet every time.
-        </p>
-
-        <h2>Funny Mode and Meme Sound Effects</h2>
-        <p>
-            Funny Mode is available directly inside the quiz and can be switched on with the button near the quiz
-            heading. When enabled, the page adds playful reactions to the learning experience. Short celebratory meme
-            sounds may play after a correct answer, while funny fail sounds may react to an incorrect choice. The sound
-            library includes varied correct and incorrect effects so every response does not feel exactly the same.
-            There is also a quiz-start sound and a separate effect when the mode is switched.
-        </p>
-        <p>
-            The humour is optional. Students who prefer silent, serious practice can leave Funny Mode off and use the
-            same questions, scoring and review tools. Those who enjoy a lighter atmosphere can turn it on to make a
-            difficult <?= htmlspecialchars($book_name) ?> practice session feel less repetitive. The sound effect is a
-            reaction, not a replacement for learning: students should still read the correct answer and explanation,
-            identify why their choice was wrong and return to the relevant textbook section when needed.
-        </p>
-
-        <h2>Useful for Pakistani Students and Board Exam Revision</h2>
-        <p>
-            This class-and-book-specific MCQs page is useful for learners searching from Pakistan, including students
-            preparing under Punjab educational boards, Federal Board, Sindh boards, Khyber Pakhtunkhwa boards,
-            Balochistan Board and AJK Board. Textbook editions and syllabuses can vary, so every student should compare
-            the selected <?= htmlspecialchars($book_name) ?> questions with the book and syllabus issued by their own
-            school or board. The online format is accessible from home, school, an academy or a mobile device, making
-            it practical for students in Lahore, Karachi, Islamabad, Rawalpindi, Faisalabad, Multan, Peshawar, Quetta
-            and other cities and regions.
-        </p>
-        <p>
-            Teachers and tutors can also use the quiz as a quick classroom activity or revision challenge. A student
-            can complete one attempt, note the score, revise weak areas and try again later. For better preparation,
-            combine these MCQs with textbook reading, written questions, numerical practice where relevant and past
-            papers from the correct board.
-        </p>
-
-        <h2>How to Get Better Results from This MCQs Test</h2>
-        <ol>
-            <li>Read the selected <?= htmlspecialchars($book_name) ?> chapter before starting the quiz.</li>
-            <li>Answer from memory first instead of immediately checking notes or searching online.</li>
-            <li>Use the timer to improve speed, but do not rush through wording such as “not,” “except” or “incorrect.”</li>
-            <li>Review every wrong answer and write down the concept that caused the mistake.</li>
-            <li>Retake the test after revision and compare accuracy, not only the total score.</li>
-            <li>Turn on Funny Mode when you want meme sounds and a more playful practice session.</li>
-        </ol>
-
-        <h2>Frequently Asked Questions</h2>
-        <h3>What is included in this <?= htmlspecialchars($class_name) ?> <?= htmlspecialchars($book_name) ?> MCQs test?</h3>
-        <p>
-            It includes interactive multiple-choice questions, immediate answer feedback, progress and time tracking,
-            a final percentage, correct and incorrect totals, detailed review and explanations where available.
-        </p>
-
-        <h3>Does Funny Mode change the correct answers?</h3>
-        <p>
-            No. Funny Mode changes the style of the experience by adding lighthearted reactions and meme sound effects.
-            The question data, correct option and score remain the same.
-        </p>
-
-        <h3>Is this quiz free for 2026 exam preparation?</h3>
-        <p>
-            Yes. Students can use this online <?= htmlspecialchars($class_name) ?> <?= htmlspecialchars($book_name) ?>
-            MCQs test as a free revision resource. Always follow the latest syllabus and textbook specified by your
-            own school or examination board.
-        </p>
-    </article>
+    <h1><?= htmlspecialchars($class_name) ?> <?= htmlspecialchars($book_name) ?> MCQs Practice</h1>
+    <p>Use the available quiz to test your understanding. Check answers and explanations where provided, then return to the textbook sections behind your mistakes.</p>
+    <h2>Make each attempt useful</h2>
+    <p>Work through a manageable set without notes. Keep track of topics that need revision and try them again after studying. Optional Funny Mode changes the presentation; it does not change the subject material.</p>
+    <p>These are practice questions. Verify disputed answers with your teacher or textbook, and check the current syllabus before treating a quiz as exam preparation.</p>
+</article>
     <?php endif; ?>
 </div>
 

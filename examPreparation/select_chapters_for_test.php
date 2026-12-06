@@ -1,6 +1,7 @@
 <?php
 session_start();
 include '../db_connect.php';
+require_once dirname(__DIR__) . '/includes/public_not_found.php';
 
 $class_id = intval($_GET['class_id'] ?? 0);
 $book_id = intval($_GET['book_id'] ?? 0);
@@ -18,7 +19,9 @@ if (!$book_id && !empty($book_name_slug)) {
     $stmt->close();
 }
 
-if (!$class_id || !$book_id) header("Location: index.php");
+if (!$class_id || !$book_id) {
+    alh_public_not_found('The requested class or subject test series could not be found.');
+}
 
 // Fetch class and book names for SEO
 $infoStmt = $conn->prepare("
@@ -30,6 +33,9 @@ $infoStmt = $conn->prepare("
 $infoStmt->bind_param("ii", $class_id, $book_id);
 $infoStmt->execute();
 $info = $infoStmt->get_result()->fetch_assoc();
+if (!$info) {
+    alh_public_not_found('The requested class or subject test series could not be found.');
+}
 $className = $info['class_name'] ?? 'Class';
 $bookName = $info['book_name'] ?? 'Subject';
 $infoStmt->close();
@@ -56,8 +62,8 @@ while ($row = $examsResult->fetch_assoc()) {
 }
 $stmt->close();
 
-$pageTitle = $className . " " . $bookName . " Online Exam Preparation & Test Papers 2026";
-$metaDescription = "Boost your " . $className . " " . $bookName . " board exam score. Take chapter-wise online tests and access important question papers for Class 9-12.";
+$pageTitle = $className . " " . $bookName . " Chapter Tests | Ahmad Learning Hub";
+$metaDescription = "Practise " . $className . " " . $bookName . " with available chapter-wise tests and prepared practice papers. Choose topics that match your course.";
 $metaKeywords = $className . ' ' . $bookName . ' chapter-wise tests, online test papers, board exam preparation, Pakistan';
 $assetBase = '../';
 $extraHead = '<link rel="stylesheet" href="' . $assetBase . 'css/exam_prep.css">';
@@ -66,7 +72,7 @@ include '../header.php';
 
 <div class="main-content container">
     <div class="prep-hero shadow-lg">
-        <h1>🎯 <?= htmlspecialchars($className) ?> <?= htmlspecialchars($bookName) ?> Test Series Chapter-Wise 2026</h1>
+        <h1>🎯 <?= htmlspecialchars($className) ?> <?= htmlspecialchars($bookName) ?> Chapter-Wise Practice Tests</h1>
         <p>Access <strong>past papers</strong>, model tests, and chapter-wise <strong>test papers</strong> for <?= htmlspecialchars($className) ?> <?= htmlspecialchars($bookName) ?>. Custom generate your success.</p>
     </div>
 
@@ -285,11 +291,11 @@ include '../header.php';
             <?php
             // Online MCQs Test Card
             $isInter = preg_match('/11|12|inter|higher/i', $className);
-            $mcqsRoute = $isInter ? 'class-11-and-12-online-mcqs-prepation-test' : 'online-mcqs-test-for-9th-and-10th-board-exams';
+            $mcqsRoute = $isInter ? 'class-11-and-12-online-mcqs-prepation-test' : 'class-9-and-10-online-mcqs-prepation-test';
             $mcqsUrl = "{$assetBase}{$mcqsRoute}?class_id={$class_id}&book_id={$book_id}";
 
             // Custom Test Redirect URL based on Class Level
-            $customTestFile = $isInter ? 'Class-11-and-12-Online-Question-Paper-generator' : 'Class-9-and-10-Online-Question-Paper-generator';
+            $customTestFile = $isInter ? 'class-11-and-12-online-question-paper-generator' : 'class-9th-and-10th-online-question-paper-generator';
             $customTestUrl = "{$assetBase}{$customTestFile}";
             ?>
             <a href="<?= $mcqsUrl ?>" class="mcqs-featured-card">
@@ -349,44 +355,18 @@ include '../header.php';
                     <p>No pre-created full <strong>test papers</strong> available for this book yet. Use the Online MCQs Test above to practice!</p>
                 </div>
             <?php endif; ?>
- <a href="<?= $assetBase ?>class-<?= $class_id ?>-chapterWise-test-series" class="back-grid-button">
+ <a href="<?= $assetBase ?>class-<?= $class_id ?>-all-subjects-test-series-with-solutions" class="back-grid-button">
                         <i class="fas fa-arrow-left"></i> Back to Subjects
                     </a>
             <!-- SEO Blog Section -->
-            <article class="seo-blog-section" style="margin-top: 40px; background: linear-gradient(to bottom, #ffffff, #f1f5f9); border-radius: 24px; padding: 45px; border: 1px solid #e2e8f0; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);">
-                <div class="blog-container">
-                    <h3 class="blog-title" style="font-size: 2.2rem; font-weight: 800; color: #0f172a; margin-bottom: 30px; border-bottom: 3px solid #4f46e5; display: inline-block; padding-bottom: 10px;">Mastering <?= htmlspecialchars($className) ?> <?= htmlspecialchars($bookName) ?>: Chapter-Wise Exam Strategies</h3>
-                    <div class="blog-content" style="font-size: 1.1rem; line-height: 1.8; color: #334155;">
-                        <p>
-                            The final stage of your <strong><?= htmlspecialchars($className) ?> <?= htmlspecialchars($bookName) ?> board exam preparations</strong> is chapter-wise mastery. For students in <strong>Class 9, 10, 11, and 12</strong>, the ability to break down a vast syllabus into manageable chapters is the key to reducing stress and increasing retention. Whether you are a <strong>matric</strong> student in <strong>school</strong> or an <strong>inter</strong> student in <strong>college</strong>, our <strong>online exam preparation</strong> tools are here to simplify your <strong><?= htmlspecialchars($bookName) ?></strong> revision.
-                        </p>
-                        
-                        <h4 style="color: #1e293b; margin-top: 30px; margin-bottom: 15px; font-weight: 700;">Why Focus on <?= htmlspecialchars($bookName) ?> Chapter-Wise Test Papers?</h4>
-                        <p>
-                            A comprehensive <strong>exam test paper</strong> can often feel overwhelming if you haven't mastered the individual building blocks. By taking chapter-specific quizzes, you can pinpoint exactly where you need more work in <strong><?= htmlspecialchars($bookName) ?></strong>. Is it the first chapter's definitions or the third chapter's numericals? Our <strong>online exam preparation</strong> platform gives you that granular insight. For <strong>inter</strong> board exams, where the competition in <strong>college</strong> is fierce, this level of detail can give you the edge you need.
-                        </p>
-
-                        <h4 style="color: #1e293b; margin-top: 30px; margin-bottom: 15px; font-weight: 700;">Finding the Important Question of <?= htmlspecialchars($bookName) ?></h4>
-                        <p>
-                            In every chapter of <strong><?= htmlspecialchars($bookName) ?></strong>, there are certain topics that appear in the <strong>exam test paper</strong> year after year. We have curated these high-priority areas to help you focus your efforts. For <strong>Class 9-10-11-12</strong>, knowing which diagrams to practice and which derivations to memorize for <strong><?= htmlspecialchars($className) ?></strong> is a fundamental part of smart <strong>board exam preparations</strong>.
-                        </p>
-
-                        <div style="background: rgba(79, 70, 229, 0.05); border-radius: 16px; padding: 30px; margin: 35px 0; border: 1px dashed #4f46e5;">
-                            <h5 style="color: #4f46e5; margin-bottom: 15px; font-weight: 800;"><i class="fas fa-rocket"></i> Your <?= htmlspecialchars($bookName) ?> Revision Checklist:</h5>
-                            <ul style="margin-bottom: 0; padding-left: 20px; color: #1e293b; font-weight: 500;">
-                                <li>Review the <strong>important question of <?= htmlspecialchars($bookName) ?></strong> for each chapter.</li>
-                                <li>Take a timed <strong>online exam preparation</strong> quiz for every topic in <strong><?= htmlspecialchars($className) ?></strong>.</li>
-                                <li>Solve at least three <strong>matric</strong> or <strong>inter</strong> level practice tests.</li>
-                                <li>Focus on neat paper presentation—use headings and diagrams effectively.</li>
-                            </ul>
-                        </div>
-
-                        <p>
-                            As you prepare for your <strong><?= htmlspecialchars($className) ?> school</strong> or <strong>college</strong> finals, remember that every chapter of <strong><?= htmlspecialchars($bookName) ?></strong> you master brings you one step closer to your goal. Stay consistent with your <strong>board exam preparations</strong> and use our <strong>exam test paper</strong> generator to evaluate your progress daily. Good luck to all students in <strong>Class 9, 10, 11, and 12</strong>!
-                        </p>
-                    </div>
-                </div>
-            </article>
+            <article class="seo-blog-section" style="margin-top:40px;padding:24px">
+    <h2>Plan a focused practice session</h2>
+    <p>Choose the chapters you want to revise or open an available prepared test. Match the selection to what you have covered in class.</p>
+    <h3>Review after each attempt</h3>
+    <p>Work without notes, then check the result and revisit the textbook sections behind your mistakes. Keep a short list of topics to practise next.</p>
+    <p>These resources support revision. Check the current syllabus and assessment instructions from your school or board before using a test as a full exam paper.</p>
+    <p>You can also <a href="/study-material-for-board-exam-preparations">browse study material</a> or <a href="/class-9-and-10-online-mcqs-prepation-test">practise chapter-wise MCQs</a>.</p>
+</article>
         </div>
     </div>
 

@@ -4,7 +4,7 @@ require_once __DIR__ . '/../config/env.php';
 require_once __DIR__ . '/../includes/seo.php';
 $appName = EnvLoader::get('APP_NAME', 'Ahmad Learning Hub');
 $pageTitle       = "Online Question Paper & AI Exam Maker | " . $appName;
-$metaDescription = "Free instant exam maker for all grades and subjects. Turn topics, PDFs, images or files into AI question papers with printable MCQs, short and long questions.";
+$metaDescription = "Create an AI-assisted question paper from topics or supported study files. Review MCQs, short and long questions, then prepare a printable paper.";
 $metaKeywords    = "online question paper, online question paper generator, instant exam maker, free question paper maker, AI question paper, AI exam paper generator, image to paper, image to question paper, PDF to paper, PDF question paper generator, any file to paper, online exam paper maker, MCQ paper maker, printable question paper PDF, all grades question paper";
 $pageUrl         = alh_seo_absolute_url('/online-question-paper-generator');
 ?>
@@ -24,8 +24,6 @@ $pageUrl         = alh_seo_absolute_url('/online-question-paper-generator');
         'content_language' => 'en',
         'audience_type' => 'students, teachers, tutors, schools, colleges and universities worldwide',
         // header.php owns the title, description and keyword tags for this route.
-        'include_title' => false,
-        'include_description' => false,
         'include_keywords' => false,
     ]); ?>
 
@@ -761,140 +759,21 @@ $userPlan     = $subscriptionStatus ? $subscriptionStatus['plan_type'] : 'free';
             </div>
         </div>
 </div>
-        <article class="seo-blog-section blog-layout" style="margin-top: 40px; margin-bottom: 0;" aria-labelledby="generator-guide-title">
-            <div class="blog-container">
-                <nav class="seo-toc" aria-label="Question paper generator guide">
-                    <strong>On this page:</strong>
-                    <a href="#about-generator">Create instantly</a>
-                    <a href="#how-to-use">How it works</a>
-                    <a href="#who-can-use">Use cases</a>
-                    <a href="#generator-faq">FAQs</a>
-                </nav>
-
-                <section class="answer-box" id="about-generator" aria-labelledby="about-generator-title">
-                    <h2 id="about-generator-title">Create a question paper instantly from any topic or file</h2>
-                    <p>Build an <strong>online question paper</strong> in minutes with Ahmad Learning Hub. This <strong>instant exam maker</strong> helps teachers, tutors and students worldwide turn searchable topics, PDF notes, images and supported files into an AI-assisted question paper that can be reviewed and downloaded as a printable PDF.</p>
-                    <ul>
-                        <li><strong>Free question paper maker:</strong> Start with the available online paper-building workflow for class tests, practice and revision.</li>
-                        <li><strong>AI question paper:</strong> Search topics or use AI suggestions to collect relevant question areas.</li>
-                        <li><strong>PDF to paper and image to paper:</strong> Upload supported PDF, DOC/DOCX, PPT/PPTX, TXT or image notes.</li>
-                        <li><strong>Any supported file to paper:</strong> Select MCQs, short questions, long questions and difficulty before PDF generation.</li>
-                        <li><strong>Easy and clean:</strong> Follow the simple browser workflow from topic selection to printable paper.</li>
-                        <li><strong>For every learner:</strong> Use it for primary, middle, high school, college, university and professional learning.</li>
-                    </ul>
-                </section>
-
-                <header class="blog-header">
-                    <h2 class="blog-title" id="generator-guide-title">Build an online question paper in five simple steps</h2>
-                    <div class="blog-meta">
-                        <span class="category">Teacher assessment tool</span>
-                        <span class="read-time">Updated September 28, 2026</span>
-                    </div>
-                    <p class="lead">Create a free question paper draft without starting from a blank document. Search your subject, add the topics you want to assess, select the paper mix and review the final settings before generation.</p>
-                </header>
-
-                <section class="blog-content" id="how-to-use">
-                    <div class="step-guide">
-                        <div style="margin-bottom: 30px;">
-                            <h3><span style="color: #10b981;">01.</span> Select a question type</h3>
-                            <p>Choose <strong>MCQs</strong>, <strong>short questions</strong> or <strong>long questions</strong>. You can build a paper around one format or select topics for more than one section.</p>
-                        </div>
-                        <div style="margin-bottom: 30px;">
-                            <h3><span style="color: #10b981;">02.</span> Search a topic or convert a file</h3>
-                            <p>Search for a subject, chapter or topic. Or sign in and use the <strong>PDF to paper</strong>, <strong>image to paper</strong> and supported-file workflow with one PDF, DOC/DOCX, PPT/PPTX, TXT or image file up to 10 MB.</p>
-                        </div>
-                        <div style="margin-bottom: 30px;">
-                            <h3><span style="color: #10b981;">03.</span> Add topics to your paper</h3>
-                            <p>Review the matching topic cards and click the topics you want. The selected list shows how many MCQ, short and long-question topics are ready.</p>
-                        </div>
-                        <div style="margin-bottom: 30px;">
-                            <h3><span style="color: #10b981;">04.</span> Add AI question suggestions</h3>
-                            <p>Use <strong>Explore More Topics (AI)</strong> when a search needs broader suggestions. Check every AI-suggested topic before adding it to an assessment.</p>
-                        </div>
-                        <div style="margin-bottom: 30px;">
-                            <h3><span style="color: #10b981;">05.</span> Generate the exam paper PDF</h3>
-                            <p>Continue to settings, choose the quantity for each question type and select easy, medium or hard difficulty. Generate the question paper PDF, then review it before printing or sharing.</p>
-                        </div>
-                    </div>
-
-                    <div class="blog-featured-box" id="who-can-use">
-                        <h3>Instant exam maker for tests, worksheets and revision</h3>
-                        <p>Use this online question paper maker for a chapter test, weekly quiz, revision worksheet, academy assessment, college assignment or broader practice paper. It is designed for all grades, subjects and curricula; review every AI-assisted paper against your own course requirements before formal use.</p>
-                        <div class="seo-link-grid">
-                            <a href="<?= $assetBase ?>class-9th-and-10th-online-question-paper-generator">Class 9 and 10 subject paper generator</a>
-                            <a href="<?= $assetBase ?>class-11-and-12-online-question-paper-generator">Class 11 and 12 subject paper generator</a>
-                            <a href="<?= $assetBase ?>class-9-and-10-online-mcqs-prepation-test">Online MCQs tests</a>
-                            <a href="<?= $assetBase ?>study-material-for-board-exam-preparations">Study material and revision notes</a>
-                        </div>
-                    </div>
-
-                    <h2>AI question paper maker features</h2>
-                    <div class="seo-grid">
-                        <div class="seo-card">
-                            <i class="fas fa-layer-group" aria-hidden="true"></i>
-                            <h3>Online question paper builder</h3>
-                            <p>Combine selected topics and chapters in one assessment instead of copying questions into a document manually.</p>
-                        </div>
-                        <div class="seo-card">
-                            <i class="fas fa-file-upload" aria-hidden="true"></i>
-                            <h3>PDF to paper and image to paper</h3>
-                            <p>Upload supported PDF, Word, PowerPoint, text or image notes so the file-based workflow can prepare questions from your source.</p>
-                        </div>
-                        <div class="seo-card">
-                            <i class="fas fa-sliders-h" aria-hidden="true"></i>
-                            <h3>Free MCQ paper maker</h3>
-                            <p>Set the number of MCQs, short questions and long questions, then choose an easy, medium or hard difficulty level.</p>
-                        </div>
-                        <div class="seo-card">
-                            <i class="fas fa-file-pdf" aria-hidden="true"></i>
-                            <h3>Any supported file to paper</h3>
-                            <p>Generate a paper you can inspect and download as a printable PDF for classroom use, revision or an academy test.</p>
-                        </div>
-                    </div>
-
-                    <div class="trust-note">
-                        <strong>Review before use:</strong> AI-assisted questions can contain errors or may not match the latest textbook, syllabus, curriculum or assessment instructions. A teacher or learner should check the wording, answer choices, difficulty and marks before using a paper in a formal assessment.
-                    </div>
-
-                    <h2 id="generator-faq">Frequently asked questions</h2>
-                    <div class="blog-featured-box" style="background: #f1f5f9; border-left-color: #94a3b8;">
-                        <details>
-                            <summary><strong>Can I make a free question paper online?</strong></summary>
-                            <p>Yes. You can start the online paper-building workflow for classroom tests, revision and practice, then review the available settings before generating a paper.</p>
-                        </details>
-                        <details>
-                            <summary><strong>Can I convert a PDF or image to a question paper?</strong></summary>
-                            <p>Yes. Sign in, upload a supported PDF or image up to 10 MB, and use the PDF-to-paper or image-to-paper workflow to prepare questions from its content.</p>
-                        </details>
-                        <details>
-                            <summary><strong>Can I turn any file into an exam paper?</strong></summary>
-                            <p>You can upload supported PDF, DOC/DOCX, PPT/PPTX, TXT and image files. The file-to-paper workflow prepares the source for MCQs, short questions and long questions.</p>
-                        </details>
-                        <details>
-                            <summary><strong>Can AI create MCQs, short and long questions?</strong></summary>
-                            <p>Yes. Select the question type, choose topics or upload source material, then set the quantity and difficulty before generating the AI-assisted paper.</p>
-                        </details>
-                        <details>
-                            <summary><strong>Is this a Punjab Board question paper generator?</strong></summary>
-                            <p>The main tool is a general topic and source-based generator for users worldwide. If you follow a specific board or curriculum, verify every paper against the current official syllabus and assessment pattern.</p>
-                        </details>
-                        <details>
-                            <summary><strong>Can the instant exam maker create a printable PDF?</strong></summary>
-                            <p>Yes. After you select topics, question quantities and difficulty, the next step generates a PDF that you can review and print.</p>
-                        </details>
-                        <details>
-                            <summary><strong>Who can use this online question paper maker?</strong></summary>
-                            <p>Teachers, tutors, academies, school staff and students can use it to prepare classroom tests, revision papers and practice assessments.</p>
-                        </details>
-                    </div>
-
-                    <div class="blog-cta-box">
-                        <h3>Build your next question paper</h3>
-                        <p>Search a topic above, upload your study notes or turn your next lesson into a clean, printable question paper.</p>
-                    </div>
-                </section>
-            </div>
-        </article>
+        <article class="seo-blog-section blog-layout" style="margin-top:40px" aria-labelledby="generator-guide-title">
+    <div class="blog-container">
+        <h2 id="generator-guide-title">Create a question paper from topics or study material</h2>
+        <p>Use this AI-assisted paper maker to turn a topic or supported study file into MCQs, short questions and long questions. Review the questions before preparing a printable paper.</p>
+        <h3 id="how-to-use">How it works</h3>
+        <ol>
+            <li>Search for a topic or upload your study material using the options above.</li>
+            <li>Choose the topics, question types and settings for your test.</li>
+            <li>Review the wording, answers, marks and chapter coverage before downloading.</li>
+        </ol>
+        <h3 id="generator-faq">Can I use the paper for an exam?</h3>
+        <p>A teacher should check it first. AI can produce incorrect answers or questions outside your syllabus. Only upload material you have permission to use. Available limits and file types are shown in the tool.</p>
+        <p>Prefer the textbook question bank? Use the <a href="/class-9th-and-10th-online-question-paper-generator">Class 9 and 10 generator</a> or <a href="/class-11-and-12-online-question-paper-generator">Class 11 and 12 generator</a>.</p>
+    </div>
+</article>
 
     </div>
 </div>

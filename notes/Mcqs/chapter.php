@@ -112,7 +112,7 @@ while ($row = $result->fetch_assoc()) {
 $stmt->close();
 
 $isInter = preg_match('/11|12|inter|higher/i', $className);
-$mcqsRoute = $isInter ? 'class-11-and-12-online-mcqs-prepation-test' : 'online-mcqs-test-for-9th-and-10th-board-exams';
+$mcqsRoute = $isInter ? 'class-11-and-12-online-mcqs-prepation-test' : 'class-9-and-10-online-mcqs-prepation-test';
 $mcqsUrl = "{$assetBase}{$mcqsRoute}?class_id={$classId}&book_id={$bookId}";
 
 $pageTitle = "{$className} {$bookName} {$chapterLabel} MCQs With Explanations";
@@ -211,9 +211,9 @@ $faqSchema = [
     <link rel="stylesheet" href="<?= $assetBase ?>css/main.css">
     <link rel="stylesheet" href="<?= $assetBase ?>css/buttons.css">
 <?php include __DIR__ . '/style.php'; ?>
-    <script type="application/ld+json"><?= json_encode($quizSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) ?></script>
-    <script type="application/ld+json"><?= json_encode($breadcrumbSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) ?></script>
-    <script type="application/ld+json"><?= json_encode($faqSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) ?></script>
+    <script type="application/ld+json"><?= json_encode($quizSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?></script>
+    <script type="application/ld+json"><?= json_encode($breadcrumbSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?></script>
+    <script type="application/ld+json"><?= json_encode($faqSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?></script>
 </head>
 <body>
 <?php include '../../header.php'; ?>

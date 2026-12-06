@@ -161,54 +161,6 @@ $pageDesc = "Free {$class_name} {$book_name} chapter wise MCQs online test with 
     </script>
 
     <!-- FAQ Structured Data for Rich Snippets -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "Are these <?= htmlspecialchars($class_name) ?> <?= htmlspecialchars($book_name) ?> MCQs free?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes — every chapter wise MCQs online test on Ahmad Learning Hub is 100% free with no registration required."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Which boards do these MCQs cover?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Our MCQs cover the textbooks prescribed by Punjab Board, Federal Board (FBISE), Sindh Board and CBSE."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What is funny mode and how does it help?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Funny mode rewrites answer explanations with humour and pop-culture references. Research shows humour increases memory retention by up to 20%, making it easier to remember complex concepts."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Can I select specific chapters for the quiz?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes. You can select one or more chapters, or leave the selection empty to include all chapters from the book."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "How many MCQs can I practise per session?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "You can set any number between 1 and 100. We recommend 20–50 MCQs for a focused practice session."
-          }
-        }
-      ]
-    }
-    </script>
 
     <link rel="stylesheet" href="../css/main.css">
     <link rel="stylesheet" href="../css/quiz_setup.css">
@@ -261,107 +213,13 @@ $pageDesc = "Free {$class_name} {$book_name} chapter wise MCQs online test with 
     </div>
     
     <!-- SEO Article Section - Comprehensive Blog Style -->
-    <article class="seo-article-section blog-layout">
-        <div class="blog-container">
-            <header class="blog-header">
-                <h2 class="blog-title">Complete Guide to <?= htmlspecialchars($class_name) ?> <?= htmlspecialchars($book_name) ?> MCQs — Chapter Wise Online Test with Answers (2026)</h2>
-                <div class="blog-meta">
-                    <span class="category"><?= htmlspecialchars($class_name) ?> Board Exams 2026</span>
-                    <span class="read-time">14 min read</span>
-                </div>
-            </header>
-            <section class="blog-content">
-                <p class="lead">
-                    If you are searching for <strong><?= htmlspecialchars($class_name) ?> <?= htmlspecialchars($book_name) ?> MCQs</strong>, you have landed on the right page. Ahmad Learning Hub provides a completely free, chapter wise online MCQs test with instant grading — designed specifically for students preparing for <strong>Punjab Board</strong>, <strong>Federal Board (FBISE)</strong>, <strong>Sindh Board</strong> and <strong>CBSE</strong> examinations in 2026. Whether you need <strong><?= htmlspecialchars(strtolower($class_name)) ?> <?= htmlspecialchars(strtolower($book_name)) ?> chapter wise MCQs with answers</strong>, <strong>important MCQs</strong>, <strong>guess MCQs</strong> or a full <strong>online test</strong>, this page has everything you need to score top marks in the objective section of your board exam.
-                </p>
-
-                <div class="blog-featured-box">
-                    <h4>What You Get on This Page</h4>
-                    <ul>
-                        <li><strong>Chapter wise MCQs</strong> — select any combination of chapters from <?= htmlspecialchars($book_name) ?> and practise only what you need.</li>
-                        <li><strong>Customisable quiz length</strong> — choose anywhere from 1 to 100 MCQs per session (we recommend 20–50 for optimal revision).</li>
-                        <li><strong>Instant grading</strong> — see your score, correct answers and explanations the moment you finish.</li>
-                        <li><strong>Solved MCQs</strong> — every question comes with a one-line answer explanation so you learn from mistakes.</li>
-                        <li><strong>Funny mode</strong> — a unique humour-infused quiz experience that makes studying actually enjoyable (and boosts memory retention).</li>
-                    </ul>
-                </div>
-
-                <h2>Why <?= htmlspecialchars($class_name) ?> <?= htmlspecialchars($book_name) ?> MCQ Practice Matters</h2>
-                <p>
-                    Many school and board assessments include an objective section, so regular MCQ practice can help students check recall, interpretation, and application of textbook concepts. The exact format, marks, syllabus, and question style depend on the relevant board and examination year.
-                </p>
-                <p>
-                    <strong>Chapter-wise practice</strong> makes weak areas easier to identify. The chapters shown here represent content currently available in the question bank; they do not guarantee complete syllabus or official board coverage. Check your current textbook and board instructions before relying on a practice set.
-                </p>
-
-                <h3>A Practical Chapter-Wise Revision Routine</h3>
-                <p>
-                    Select one chapter, attempt a manageable number of questions, and review every mistake before moving on. Return to the relevant textbook section when an answer or explanation is unclear.
-                </p>
-
-                <h2>How to Use This <?= htmlspecialchars($book_name) ?> MCQ Page</h2>
-                <ol>
-                    <li><strong>Choose a quiz length</strong> that you can complete and review carefully.</li>
-                    <li><strong>Select chapters</strong> that match what you have studied, or use the available full-book selection.</li>
-                    <li><strong>Complete the quiz</strong> without checking notes when you want a realistic self-assessment.</li>
-                    <li><strong>Review the result</strong> and verify uncertain answers with a textbook or teacher.</li>
-                    <li><strong>Repeat weak chapters</strong> after revising the concepts you missed.</li>
-                </ol>
-
-                <h2>Important MCQs for <?= htmlspecialchars($class_name) ?> <?= htmlspecialchars($book_name) ?></h2>
-                <p>
-                    No practice website can reliably predict the questions that will appear in an examination. Use this question bank to test concepts from the available chapters, and use official past papers when you want to study recurring examination patterns.
-                </p>
-
-                <h2>Review Answers, Not Only Scores</h2>
-                <p>
-                    Do not treat an MCQ as only a choice of letters. Where an explanation is available, use it to understand the underlying idea. Some stored or AI-generated questions may not include a complete explanation, so confirm uncertain answers with reliable course material.
-                </p>
-
-                <h2>Using Funny Mode Responsibly</h2>
-                <p>
-                    Funny mode presents some explanations with simple humour or familiar analogies. It can make revision less repetitive, but the standard explanation and your textbook should remain the main reference. If a humorous explanation is unclear, switch back to the standard version and verify the concept.
-                </p>
-
-                <h2>Who Is This Page For?</h2>
-                <ul>
-                    <li><strong>Class 9-12 students</strong> practising subjects and chapters available in the question bank.</li>
-                    <li><strong>Independent learners</strong> using short quizzes for self-checking after studying a topic.</li>
-                    <li><strong>Teachers and tutors</strong> using the quiz as an informal activity after reviewing the selected questions.</li>
-                </ul>
-
-                <h2>Tips for Better MCQ Practice</h2>
-                <ol>
-                    <li>Read the relevant textbook chapter before attempting a quiz.</li>
-                    <li>Use smaller sets when you need time to review every answer.</li>
-                    <li>Record topics you repeatedly answer incorrectly.</li>
-                    <li>Return after revision and compare your new result.</li>
-                    <li>Use official board material to confirm the current syllabus and exam format.</li>
-                </ol>
-
-                <h2>Frequently Asked Questions</h2>
-                <h3>Are these <?= htmlspecialchars($class_name) ?> <?= htmlspecialchars($book_name) ?> MCQs free?</h3>
-                <p>Yes — every chapter wise MCQs online test on Ahmad Learning Hub is 100 % free with no registration or sign-up required.</p>
-
-                <h3>Which boards do these MCQs cover?</h3>
-                <p>Our MCQs are written from the textbooks prescribed by <strong>Punjab Board</strong>, <strong>Federal Board (FBISE)</strong>, <strong>Sindh Board</strong> and <strong>CBSE</strong>. The question bank is updated annually to reflect any syllabus changes.</p>
-
-                <h3>What is funny mode and how does it help?</h3>
-                <p><strong>Funny mode</strong> rewrites answer explanations with humour, analogies and pop-culture references. Research shows humour increases memory retention by up to 20 %, making it easier to remember complex concepts during the exam.</p>
-
-                <h3>Can I select specific chapters for the quiz?</h3>
-                <p>Absolutely. Use the chapter selector above to tick one or more chapters. If you leave all chapters unselected, the quiz will include MCQs from the entire book.</p>
-
-                <h3>How many MCQs can I practise per session?</h3>
-                <p>You can set any number between 1 and 100. For a focused revision session, we recommend 20–50 MCQs.</p>
-
-                <div class="blog-cta-box">
-                    <h3>Ready to Start? Select Your Chapters Above!</h3>
-                    <p>Don't just read about preparing — actually prepare. Choose your chapters, set your MCQ count, and hit "Start Quiz". Try <strong>funny mode</strong> for a study experience you will genuinely enjoy. Your board exam success starts with one click.</p>
-                </div>
-            </section>
-        </div>
-    </article>
+    <article class="quiz-seo-content">
+    <h2>Practise this subject one chapter at a time</h2>
+    <p>Use the available quiz to test your understanding. Check answers and explanations where provided, then return to the textbook sections behind your mistakes.</p>
+    <h2>Make each attempt useful</h2>
+    <p>Work through a manageable set without notes. Keep track of topics that need revision and try them again after studying. Optional Funny Mode changes the presentation; it does not change the subject material.</p>
+    <p>These are practice questions. Verify disputed answers with your teacher or textbook, and check the current syllabus before treating a quiz as exam preparation.</p>
+</article>
 </div>
 
 <?php include __DIR__ . '/../includes/ai_loader.php'; ?>

@@ -6,18 +6,18 @@ require_once '../middleware/SubscriptionCheck.php';
 $level = $_GET['level'] ?? '';
 
 // SEO Titles based on level
-$pageTitle = "Board Exam Preparation Portal 2026 - Ahmad Learning Hub";
-$metaDesc = "The ultimate Exam Preparation Portal for Class 9, 10, 11, and 12. Get solved past papers, important questions, and take online test papers for all subjects.";
+$pageTitle = "Board Exam Preparation Portal Ahmad Learning Hub";
+$metaDesc = "Exam practice for Class 9, 10, 11, and 12. Get solved past papers, important questions, and take online test papers for all subjects.";
 
 if ($level === 'School') {
-    $pageTitle = "Class 9 & 10 Matric Board Exam Preparation 2026 - Online Test Papers";
+    $pageTitle = "Class 9 & 10 Matric Board Exam Preparation Online Test Papers";
     $metaDesc = "Prepare for Class 9 and 10 Matric board exams with Ahmad Learning Hub. Access solved past papers, important questions, and online test papers for all school subjects.";
 } elseif ($level === 'College') {
-    $pageTitle = "Class 11 & 12 Intermediate Board Exam Preparation 2026 - Online Test Papers";
-    $metaDesc = "Achieve top marks in Class 11 and 12 Intermediate exams. Get the best online exam preparation tools, past papers, and important questions for all college subjects.";
+    $pageTitle = "Class 11 & 12 Intermediate Board Exam Preparation Online Test Papers";
+    $metaDesc = "Browse Class 11 and 12 subjects and available chapter tests for Intermediate revision. Choose practice material that matches your course.";
 } else {
-    $pageTitle = "Class 9-10-11-12 Board Exam Preparation & Online Test Papers 2026";
-    $metaDesc = "Access the ultimate Exam Preparation Portal for Class 9, 10, 11, and 12. Download past papers, take online test papers, and prepare for board exams.";
+    $pageTitle = "Class 9-10-11-12 Board Exam Preparation & Online Test Papers";
+    $metaDesc = "Find exam practice for Class 9, 10, 11, and 12. Download past papers, take online test papers, and prepare for board exams.";
 }
 
 // --- Caching Logic ---
@@ -56,7 +56,7 @@ include '../header.php';
 
 <div class="main-content container">
     <div class="prep-hero shadow-lg">
-        <h1>Exam Preparation Portal , Test Serires For Board Exam 2026</h1>
+        <h1>Board Exam Practice and Test Series</h1>
         <p>Your journey to academic excellence starts here. Select your class to access curated practice tests, past papers, and AI-generated assessments.</p>
     </div>
 
@@ -86,57 +86,14 @@ include '../header.php';
     $targetClasses = ($level === 'School') ? 'Class 9 and 10' : (($level === 'College') ? 'Class 11 and 12' : 'Class 9, 10, 11, and 12');
     ?>
     <!-- Premium Long-Form SEO Content Section -->
-    <article class="seo-blog-section blog-layout" style="margin-top: 80px;">
-        <div class="blog-container" style="max-width: 1000px; margin: 0 auto; padding: 0 20px;">
-            <header class="blog-header" style="text-align: center; margin-bottom: 50px;">
-                <h2 class="blog-title" style="font-size: 2.8rem; font-weight: 800; background: linear-gradient(135deg, #4f46e5, #0ea5e9); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Ultimate 2026 Guide: <?= $eduLevelTitle ?> Board Exam Preparations</h2>
-                <div class="blog-meta" style="margin-top: 15px; color: #64748b; font-weight: 600;">
-                    <span class="category"><i class="fas fa-bookmark"></i> Specialized <?= $eduType ?> Guide</span>
-                    <span class="read-time" style="margin-left: 20px;"><i class="fas fa-clock"></i> 15 min read</span>
-                </div>
-            </header>
-
-            <section class="blog-content" style="font-size: 1.15rem; line-height: 1.8; color: #334155;">
-                <p class="lead" style="font-size: 1.3rem; font-weight: 500; color: #1e293b; margin-bottom: 30px;">
-                    Achieving top marks in your <strong><?= $eduLevelTitle ?> board exam preparations</strong> is more than just a goal—it's a milestone for your academic future. Whether you are currently in <strong><?= $targetClasses ?></strong>, our platform offers the most advanced <strong>online exam preparation</strong> tools. For every student in <strong><?= $eduType ?></strong>, practicing with a realistic <strong>exam test paper</strong> is the definitive path to excellence.
-                </p>
-
-                <h2 style="font-size: 2rem; color: #0f172a; margin-top: 50px; margin-bottom: 25px;">1. Strategic Planning for <?= $eduLevelTitle ?> Students</h2>
-                <p>
-                    Success for <strong><?= $eduType ?></strong> students starts with a solid plan. For <strong><?= $targetClasses ?></strong>, understanding the current syllabus and the pattern published by the relevant board is important. Use the available practice resources for revision, and confirm official requirements with your school or examination board.
-                </p>
-                <p>
-                    If you are a <strong>matric</strong> student, your focus should be on building strong foundations. If you are an <strong>inter</strong> student, conceptual depth in <strong>college</strong> subjects is what will set you apart. Use our <strong>online exam preparation</strong> system to create a timetable that prioritizes your weakest areas.
-                </p>
-
-                <h2 style="font-size: 2rem; color: #0f172a; margin-top: 50px; margin-bottom: 25px;">2. Maximizing Scores with Online Exam Preparation</h2>
-                <p>
-                    Looking to study smart? Try practicing with real-world examples.
-                </p>
-
-                <div class="blog-featured-box" style="background: linear-gradient(135deg, #f0f9ff, #e0f2fe); border-left: 6px solid #0ea5e9; padding: 30px; border-radius: 12px; margin: 40px 0;">
-                    <h4 style="color: #0369a1; font-size: 1.4rem; margin-bottom: 15px;"><i class="fas fa-lightbulb"></i> Pro Tip for <?= $eduLevelTitle ?></h4>
-                    <p style="margin-bottom: 0;">Did you know that 80% of board questions often repeat from the <strong>important question of that selected book</strong>? By using our <strong>exam test paper</strong> generator, you can specifically target these high-frequency topics and secure your A+ grade in <strong>board exam preparations</strong>.</p>
-                </div>
-
-                <h2 style="font-size: 2rem; color: #0f172a; margin-top: 50px; margin-bottom: 25px;">3. Subject-Specific Focus for <?= $eduLevelTitle ?></h2>
-                <p>
-                    Whether it's the complex derivations in Physics or the detailed essays in English, each <strong><?= $eduType ?></strong> subject requires a unique strategy. For <strong>Class 9-10-11-12</strong>, we provide subject-wise <strong>online exam preparation</strong> modules. Make sure to identify the <strong>important question of that selected book</strong> for every subject you study.
-                </p>
-
-                <h2 style="font-size: 2rem; color: #0f172a; margin-top: 50px; margin-bottom: 25px;">4. The Value of Continuous Testing</h2>
-                <p>
-                    Testing is not just an evaluation; it's a learning tool. For <strong><?= $targetClasses ?></strong>, solving an <strong>exam test paper</strong> daily reduces anxiety and sharpens memory. Our <strong>board exam preparations</strong> portal is designed to be your constant companion in your <strong>school</strong> and <strong>college</strong> exams.
-                </p>
-
-                <div class="blog-cta-box" style="background: linear-gradient(135deg, #4f46e5, #7c3aed); color: white; padding: 40px; border-radius: 20px; text-align: center; margin-top: 60px; box-shadow: 0 20px 40px rgba(79, 70, 229, 0.2);">
-                    <h3 style="font-size: 2.2rem; margin-bottom: 15px; font-weight: 800; color: white;">Ace Your <?= $eduLevelTitle ?> Exams!</h3>
-                    <p style="font-size: 1.2rem; margin-bottom: 25px; opacity: 0.9;">Start your specialized <strong>online exam preparation</strong> now and dominate your <strong>board exam preparations</strong>.</p>
-                    <a href="#selection-grid" class="ALH_join" style="background: white; color: #4f46e5 !important; padding: 15px 40px; border-radius: 50px; font-size: 1.2rem; font-weight: 800; text-decoration: none; display: inline-block;">Select Your Class Below <i class="fas fa-arrow-right"></i></a>
-                </div>
-            </section>
-        </div>
-    </article>
+    <article class="seo-blog-section" style="margin-top:40px;padding:24px">
+    <h2>Choose a class for exam practice</h2>
+    <p>Choose your class above to browse subjects and the tests available for them. Start with a chapter you have studied, then use a wider selection for revision.</p>
+    <h3>Review after each attempt</h3>
+    <p>Work without notes, then check the result and revisit the textbook sections behind your mistakes. Keep a short list of topics to practise next.</p>
+    <p>These resources support revision. Check the current syllabus and assessment instructions from your school or board before using a test as a full exam paper.</p>
+    <p>You can also <a href="/study-material-for-board-exam-preparations">browse study material</a> or <a href="/class-9-and-10-online-mcqs-prepation-test">practise chapter-wise MCQs</a>.</p>
+</article>
 </div>
 
 
@@ -144,10 +101,7 @@ include '../header.php';
 
 <script>
     function selectClass(classId, classSlug) {
-        // Use class name slug for SEO if available, otherwise fallback to class-ID
-        // Pattern: /class9-chapterWise-test-series or /class-9-chapterWise-test-series
-        const slug = classSlug ? classSlug : 'class-' + classId;
-        const destinationUrl = '<?= $assetBase ?>' + slug + '-chapterWise-test-series?class_id=' + classId;
+        const destinationUrl = '<?= $assetBase ?>class-' + classId + '-all-subjects-test-series-with-solutions';
 
         window.location.href = destinationUrl;
     }

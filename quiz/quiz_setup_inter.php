@@ -35,26 +35,12 @@ function createSlug($string) {
         'description' => 'Practise chapter-wise Class 11 and 12 MCQs for FSc and ICS in Pakistan. Revise Physics, Chemistry, Biology and Mathematics for board and entry-test preparation.',
         'canonical' => alh_seo_absolute_url('/class-11-and-12-online-mcqs-prepation-test'),
         'page_type' => 'CollectionPage',
-        'include_title' => false,
-        'include_description' => false,
         'include_keywords' => false,
-        'include_robots' => false,
-        'include_author' => false,
     ]); ?>
-    <title>Class 11 &amp; 12 Online MCQs Test | FSc, ICS Board Preparation</title>
     
     <!-- Enhanced SEO Meta Tags -->
-    <meta name="description" content="Practise chapter-wise Class 11 and 12 MCQs for FSc and ICS in Pakistan. Revise Physics, Chemistry, Biology and Mathematics for board and entry-test preparation.">
-    <meta name="keywords" content="FSc MCQs, 11th class MCQs, 12th class MCQs, MDCAT preparation, ECAT preparation, online MCQs practice, HSSC MCQs, Physics FSc MCQs, Biology MDCAT MCQs, Chemistry ECAT MCQs, All board MCQs, Ahmad Learning Hub, automatic test generator">
-    <meta name="author" content="Ahmad Learning Hub">
-    <meta name="robots" content="index, follow">
     
     <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://ahmadlearninghub.com.pk/class-11-and-12-online-mcqs-prepation-test">
-    <meta property="og:title" content="Online MCQs Test For 11th and 12th (FSc, ICS) Board Exams - Ahmad Learning Hub">
-    <meta property="og:description" content="Create chapter-wise MCQ practice for available Class 11 and 12 subjects. Check important answers against your current textbook and board syllabus.">
-    <meta property="og:image" content="https://ahmadlearninghub.com.pk/assets/images/quiz-og-inter.jpg">
 
     <!-- JSON-LD Structured Data for SEO Rich Snippets -->
     <script type="application/ld+json">
@@ -74,11 +60,6 @@ function createSlug($string) {
     </script>
 
     <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image">
-    <meta property="twitter:url" content="https://ahmadlearninghub.com.pk/class-11-and-12-online-mcqs-prepation-test">
-    <meta property="twitter:title" content="Online MCQs Test For 11th and 12th (FSc, ICS) Board Exams - Ahmad Learning Hub">
-    <meta property="twitter:description" content="Tailor your FSc study sessions with our advanced MCQ generator. Practice for Board and MDCAT.">
-    <meta property="twitter:image" content="https://ahmadlearninghub.com.pk/assets/images/quiz-og-inter.jpg">
 
     <link rel="stylesheet" href="../css/main.css">
     <link rel="stylesheet" href="../css/quiz_setup.css">
@@ -188,78 +169,19 @@ function createSlug($string) {
 
     <!-- SEO Article Section - Comprehensive Blog Style for Inter -->
     <article class="seo-article-section blog-layout">
-        <div class="blog-container">
-            <header class="blog-header">
-                <h1 class="blog-title">The Ultimate Guide to FSc Part 1 & 2 Online MCQs Test & Entry Test Prep 2026</h1>
-                <div class="blog-meta">
-                    <span class="category">HSSC & MDCAT 2026</span>
-                    <span class="read-time">15 min read</span>
-                </div>
-            </header>
-
-            <section class="blog-content">
-                <p class="lead">
-                    For Intermediate students in Pakistan, the journey through 11th and 12th class is not just about board exams but also about securing a seat in medical and engineering universities. Utilizing an <strong>online mcqs test</strong> platform is the most efficient way to balance <strong>HSSC exam preparation</strong> with <strong>MDCAT and ECAT</strong> requirements.
-                </p>
-
-                <div class="blog-featured-box">
-                    <h4>What’s New for 2026?</h4>
-                    <ul>
-                        <li><strong>Conceptual SLO-based Questions</strong> for Federal and Punjab Boards.</li>
-                        <li>High-yield <strong>MDCAT Biology</strong> and <strong>ECAT Mathematics</strong> MCQs.</li>
-                        <li>Chapter-wise <strong>FSc Part 1 & 2 Physics</strong> numericals.</li>
-                        <li>Timed <strong>online test</strong> sessions to simulate entry test pressure.</li>
-                    </ul>
-                </div>
-
-                <h2>Mastering FSc Part 1 & 2 All Subjects MCQs</h2>
-                <p>
-                    The Intermediate years are highly competitive. Whether you are in the Pre-Medical, Pre-Engineering, or ICS group, our platform offers a specialized <strong>online mcqs test</strong> experience for all your core subjects.
-                </p>
-
-                <h3>11th & 12th Class Physics: Cracking the MDCAT/ECAT Code</h3>
-                <p>
-                    Physics at the HSSC level is heavily focused on logic and calculations. From <em>Circular Motion</em> in Part 1 to <em>Electronics</em> in Part 2, our <strong>FSc Physics MCQs</strong> cover all the key topics that frequently appear in both board exams and entry tests. Focus on SI units, dimensional analysis, and short numerical shortcuts.
-                </p>
-
-                <h3>Chemistry & Biology for Pre-Medical Students</h3>
-                <p>
-                    For MDCAT aspirants, Biology and Chemistry are the highest-scoring areas. Our <strong>online test preparation</strong> includes detailed MCQs on <em>Genetics, Evolution, and Bioenergetics</em>. In Chemistry, we emphasize <strong>Organic Chemistry</strong> mechanisms and periodic trends, which are the backbone of the HSSC Part 2 curriculum.
-                </p>
-
-                <h2>Mathematics & Computer Science: The ECAT Edge</h2>
-                <p>
-                    For the Pre-Engineering and ICS groups, speed is everything. Our <strong>online mcqs test</strong> for 11th and 12th Class Mathematics focuses on <em>Calculus, Trigonometry, and Vectors</em>. For Computer Science students, we offer updated questions on <strong>C Language and Database Concepts</strong> to ensure you are ready for both theory and practical-based objectives.
-                </p>
-
-                <div class="blog-quote">
-                    "Success in HSSC and Entry Tests is 30% knowledge and 70% practice. Regular <strong>online test preparation</strong> is the bridge between an average score and a top position."
-                </div>
-
-                <h2>Why Our Platform is Best for Intermediate Students?</h2>
-                <p>
-                    We understand the pressure of HSSC exams. Our <strong>exam preparation</strong> tool offers:
-                </p>
-                <ul>
-                    <li><strong>MDCAT/ECAT Standard Questions:</strong> Questions that go beyond the textbook to test your logic.</li>
-                    <li><strong>Instant Analytical Results:</strong> See your score and the correct options immediately.</li>
-                    <li><strong>Chapter-Wise Mastery:</strong> Focus on your weak chapters to improve your aggregate score.</li>
-                </ul>
-
-                <h3>Top Strategies for HSSC Board Exam Success</h3>
-                <ol>
-                    <li><strong>Master the Textbooks:</strong> All board MCQs are derived from the official Punjab or Federal textbooks.</li>
-                    <li><strong>Practice Past Entry Tests:</strong> Familiarize yourself with the difficulty level of UHS, ETEA, and NUST exams.</li>
-                    <li><strong>Daily Quiz Habit:</strong> Use our <strong>online mcqs test</strong> for just 20 minutes a day to stay sharp.</li>
-                </ol>
-
-                <div class="blog-cta-box">
-                    <h3>Kickstart Your MDCAT/ECAT Prep Today!</h3>
-                    <p>Select your Intermediate Class and Subject above to start your journey toward academic excellence. Your future starts with one click!</p>
-                </div>
-            </section>
-        </div>
-    </article>
+    <div class="blog-container">
+        <h2>Chapter-wise MCQs practice for Class 11 and 12</h2>
+        <p>Choose your class and subject, then select the chapters you want to practise. Set up a session using the questions available for that selection.</p>
+        <h3>How to get more from each test</h3>
+        <ul>
+            <li>Try a short set without looking at your notes.</li>
+            <li>Review the answers and any explanations shown after the test.</li>
+            <li>Look up missed concepts in your textbook before trying again.</li>
+        </ul>
+        <p>Practice scores help you spot topics to revise; they do not predict a board exam result. Confirm disputed answers with your teacher or textbook.</p>
+        <p>Need written practice too? <a href="/class-9th-and-10th-online-question-paper-generator">Create a matric paper</a> or use the <a href="/class-11-and-12-online-question-paper-generator">Intermediate paper generator</a>.</p>
+    </div>
+</article>
 
     <br>
 </div>

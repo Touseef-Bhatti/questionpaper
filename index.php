@@ -85,7 +85,7 @@ $metaKeywords = 'online question paper generator Pakistan, exam paper maker, Cla
                     <div class="hero-actions">
                         <br>
                         <a href="class-9th-and-10th-online-question-paper-generator" class="button primary bypass-user-type ALH_cct" data-action="generate_paper"><i class="fas fa-file-invoice"></i> Generate Paper</a>
-                        <a href="online-mcqs-test-for-9th-and-10th-board-exams" class="button secondary bypass-user-type ALH_cct" data-action="online_mcqs"><i class="fas fa-laptop-code"></i> Online MCQs Test</a>
+                        <a href="class-9-and-10-online-mcqs-prepation-test" class="button secondary bypass-user-type ALH_cct" data-action="online_mcqs"><i class="fas fa-laptop-code"></i> Online MCQs Test</a>
                         <?php if (!isset($_SESSION['user_id'])): ?>
                             <a href="login" class="button accent hero-login-btn"><i class="fas fa-sign-in-alt"></i> Login Now</a>
                         <?php endif; ?>
@@ -150,13 +150,13 @@ $metaKeywords = 'online question paper generator Pakistan, exam paper maker, Cla
                         <p>Generate Class 9 and 10 question papers, build strong fundamentals with chapter-wise tests, model papers, and comprehensive board practice.</p>
                         <span class="prep-card-cta">Open Class 9 & 10 Paper Generator <i class="fas fa-arrow-right"></i></span>
                     </a>
-                    <a href="class-11-and-12-online-question-paper-generator" class="hero-prep-card bypass-user-type" aria-label="Open the Class 11 and 12 online question paper generator">
+                    <a href="/class-11-and-12-online-question-paper-generator" class="hero-prep-card bypass-user-type" aria-label="Open the Class 11 and 12 online question paper generator">
                         <span class="hero-prep-icon"><i class="fas fa-university"></i></span>
                         <h3>Class 11 & 12 Exam Preparation</h3>
                         <p>Create Intermediate and HSSC question papers while mastering subjects with chapter tests, short questions, and final revision papers.</p>
                         <span class="prep-card-cta">Open Class 11 & 12 Paper Generator <i class="fas fa-arrow-right"></i></span>
                     </a>
-                    <a href="quiz_setup" class="hero-prep-card bypass-user-type ALH_cct" data-action="online_mcqs">
+                    <a href="class-9-and-10-online-mcqs-prepation-test" class="hero-prep-card bypass-user-type ALH_cct" data-action="online_mcqs">
                         <span class="hero-prep-icon"><i class="fas fa-clipboard-check"></i></span>
                         <h3>MCQs Preparation Class 9 & 10</h3>
                         <p>Take topic-wise MCQs tests with instant scoring and smart performance tracking.</p>
@@ -184,10 +184,10 @@ $metaKeywords = 'online question paper generator Pakistan, exam paper maker, Cla
 
                 <ul class="hero-keywords" aria-label="Popular exam preparation topics">
                     <li><a href="class-9th-and-10th-online-question-paper-generator" class="bypass-user-type"><i class="fas fa-book-open"></i> Class 9 & 10 Question Paper Generator</a></li>
-                    <li><a href="select_book.php?class_id=9" class="bypass-user-type"><i class="fas fa-school"></i> Class 9 Exam Preparation</a></li>
-                    <li><a href="select_book.php?class_id=10" class="bypass-user-type"><i class="fas fa-graduation-cap"></i> Class 10 Exam Preparation</a></li>
+                    <li><a href="class-9-online-question-paper-generator" class="bypass-user-type"><i class="fas fa-school"></i> Class 9 Exam Preparation</a></li>
+                    <li><a href="class-10-online-question-paper-generator" class="bypass-user-type"><i class="fas fa-graduation-cap"></i> Class 10 Exam Preparation</a></li>
                     <li><a href="class-11-and-12-online-question-paper-generator" class="bypass-user-type"><i class="fas fa-university"></i> Class 11 & 12 Question Paper Generator</a></li>
-                    <li><a href="quiz_setup" class="bypass-user-type ALH_cct" data-action="online_mcqs"><i class="fas fa-check-circle"></i> Class 9 & 10 MCQs Preparation</a></li>
+                    <li><a href="class-9-and-10-online-mcqs-prepation-test" class="bypass-user-type ALH_cct" data-action="online_mcqs"><i class="fas fa-check-circle"></i> Class 9 & 10 MCQs Preparation</a></li>
                     <li><a href="class-9-10-11-12-test-series-for-board-exams" class="bypass-user-type"><i class="fas fa-file-alt"></i> Board Exam Test Series</a></li>
                     <li><a href="online-question-paper-generator" class="bypass-user-type"><i class="fas fa-university"></i> College & University Exam Maker</a></li>
                     <li><a href="topic-wise-mcqs-test" class="bypass-user-type ALH_cct" data-action="online_mcqs"><i class="fas fa-pencil-alt"></i> MCQs Practice</a></li>
@@ -318,7 +318,7 @@ $metaKeywords = 'online question paper generator Pakistan, exam paper maker, Cla
                                 </a>
                                 <div class="role-sub-actions">
                                     <a href="online-quiz-hosting" class="role-btn secondary">Host a Live Quiz</a>
-                                    <a href="note" class="role-btn ghost">View Notes</a>
+                                    <a href="study-material-for-board-exam-preparations" class="role-btn ghost">View Notes</a>
                                 </div>
                             </div>
                         </div>
@@ -342,12 +342,12 @@ $metaKeywords = 'online question paper generator Pakistan, exam paper maker, Cla
                                 <li><i class="fas fa-check"></i> Interactive Leaderboards</li>
                             </ul>
                             <div class="role-actions">
-                                <a href="examPreparation/select_class_for_test.php" class="role-btn primary">
+                                <a href="class-9-10-11-12-test-series-for-board-exams" class="role-btn primary">
                                     <i class="fas fa-graduation-cap"></i> Board Exam Preparations
                                 </a>
                                 <div class="role-sub-actions">
-                                    <a href="online-mcqs-test-for-9th-and-10th-board-exams" class="role-btn secondary bypass-user-type ALH_cct" data-action="online_mcqs">Take Online Test</a>
-                                    <a href="note" class="role-btn ghost">View Notes</a>
+                                    <a href="class-9-and-10-online-mcqs-prepation-test" class="role-btn secondary bypass-user-type ALH_cct" data-action="online_mcqs">Take Online Test</a>
+                                    <a href="study-material-for-board-exam-preparations" class="role-btn ghost">View Notes</a>
                                 </div>
                             </div>
                         </div>
@@ -404,8 +404,8 @@ $metaKeywords = 'online question paper generator Pakistan, exam paper maker, Cla
                 <?php endif; ?>
 
                 <div class="home-reviews-actions" style="gap: 1.5rem; flex-wrap: wrap;">
-                    <a class="button ghost" href="reviews.php" style="color: var(--primary); border-color: var(--primary);"><i class="fas fa-star"></i> View All Reviews</a>
-                    <a class="button accent" href="reviews.php#write-review"><i class="fas fa-pen"></i> Write a Review</a>
+                    <a class="button ghost" href="reviews" style="color: var(--primary); border-color: var(--primary);"><i class="fas fa-star"></i> View All Reviews</a>
+                    <a class="button accent" href="reviews#write-review"><i class="fas fa-pen"></i> Write a Review</a>
                 </div>
             </div>
         </section>
@@ -431,8 +431,8 @@ $metaKeywords = 'online question paper generator Pakistan, exam paper maker, Cla
             </p>
             
             <div class="cta-actions">
-                <a href="class-9th-and-10th-online-question-paper-generator" class="button primary bypass-user-type ALH_cct" data-action="generate_paper"><i class="fas fa-file-invoice"></i> Generate Paper</a>
-                <a href="online-mcqs-test-for-9th-and-10th-board-exams" class="button ghost bypass-user-type ALH_cct" data-action="online_mcqs"><i class="fas fa-laptop-code"></i> Start Test</a>
+                <a href="online-question-paper-generator" class="button primary bypass-user-type ALH_cct" data-action="generate_paper"><i class="fas fa-file-invoice"></i> Generate Paper</a>
+                <a href="class-9-and-10-online-mcqs-prepation-test" class="button ghost bypass-user-type ALH_cct" data-action="online_mcqs"><i class="fas fa-laptop-code"></i> Start Test</a>
             </div>
         </div>
     </div>
